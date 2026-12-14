@@ -371,13 +371,13 @@
   <main class="relative z-10 max-w-7xl mx-auto px-8 sm:px-14 lg:px-20 pt-5 pb-20">
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 01 — INTRO VIDEO SHOWCASE (SCRIPT P1.mp4)                       -->
+    <!-- SLIDE 01 — INTRO VIDEO SHOWCASE (SCRIPT P1_2.mp4)                       -->
     <!-- ===================================================================== -->
     <section id="slide-1" class="slide-section">
       <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-[#f4c430]/35 pb-2.5">
         <div class="flex items-center gap-2.5">
           <span class="px-3 py-1 rounded-md bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">01 // INTRO VIDEO</span>
-          <span class="font-mono text-xs font-bold text-gray-200 tracking-wider">SCRIPT P1.MP4 (00:50)</span>
+          <span class="font-mono text-xs font-bold text-gray-200 tracking-wider">SCRIPT P1_2.mp4 (00:50)</span>
         </div>
         <span class="font-mono text-xs font-bold text-[#f4c430]">01 / 08</span>
       </div>
@@ -389,8 +389,8 @@
 
         <!-- 16:9 Video Stage -->
         <div id="videoStageContainer" class="relative aspect-video w-full max-h-[60vh] bg-[#141212] flex items-center justify-center overflow-hidden">
-          <!-- HTML5 Video Element Wired to src="SCRIPT P1.mp4" -->
-          <video id="introVideo" src="assets/video/SCRIPT P1.mp4" onerror="showPosterOverlay();" controls="" playsinline="" preload="metadata" class="w-full h-full object-contain bg-black"></video>
+          <!-- HTML5 Video Element Wired to src="SCRIPT P1_2.mp4" -->
+          <video id="introVideo" src="SCRIPT%20P1_2.mp4" onerror="showPosterOverlay();" controls="" playsinline="" preload="metadata" class="w-full h-full object-contain bg-black"></video>
 
           <!-- Animated Theatrical Title Overlay (Visible before video plays or while loading local file) -->
           <div id="videoTitleOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-[#261216] via-[#141212] to-[#1d1229] hidden">
@@ -434,11 +434,11 @@
               </div>
             </div>
 
-            <!-- Prominent PLAY SCRIPT P1.MP4 & LOAD VIDEO FILE FROM DEVICE Buttons -->
+            <!-- Prominent PLAY SCRIPT P1_2.mp4 & LOAD VIDEO FILE FROM DEVICE Buttons -->
             <div class="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-3">
               <button id="playScriptBtn" onclick="playIntroVideo()" class="px-5 py-2.5 rounded-xl bg-[#d9262e] hover:bg-[#b51d24] text-[#f4c430] border-2 border-[#f4c430] font-display font-bold text-sm sm:text-base tracking-wider uppercase flex items-center gap-2 shadow-[4px_4px_0_#161414] transition-transform active:translate-y-0.5">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-                <span>PLAY SCRIPT P1.MP4</span>
+                <span>PLAY SCRIPT P1_2.mp4</span>
               </button>
 
               <label class="cursor-pointer px-5 py-2.5 rounded-xl bg-[#f4c430] hover:bg-[#ffd654] text-[#161414] border-2 border-[#161414] font-display font-bold text-sm sm:text-base tracking-wider uppercase flex items-center gap-2 shadow-[4px_4px_0_#8c161c] transition-transform active:translate-y-0.5">
@@ -449,7 +449,7 @@
             </div>
 
             <p id="videoHelperHint" class="relative z-10 font-mono text-[11px] text-gray-300 mt-3 max-w-xl">
-              Place <span class="text-[#f4c430] font-bold">SCRIPT P1.mp4</span> inside <span class="text-[#f4c430] font-bold">assets/video/</span> or drag &amp; drop the file onto this stage.
+              Place <span class="text-[#f4c430] font-bold">SCRIPT P1_2.mp4</span> beside <span class="text-[#f4c430] font-bold">index.html</span> or drag &amp; drop the file onto this stage.
             </p>
           </div>
         </div>
@@ -457,7 +457,7 @@
         <!-- Bottom Stage Caption & Quick Video Bar -->
         <div class="bg-[#161414] border-t-2 border-[#f4c430]/40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 flex-1 min-w-[240px]">
-            <span class="px-2 py-0.5 rounded bg-[#8c161c] text-[#f4c430] font-mono text-[11px] font-bold shrink-0">SCRIPT P1.mp4</span>
+            <span class="px-2 py-0.5 rounded bg-[#8c161c] text-[#f4c430] font-mono text-[11px] font-bold shrink-0">SCRIPT P1_2.mp4</span>
             <p id="syncedCaptionText" class="font-sans font-semibold text-xs sm:text-sm text-[#f6f1e6]">“Hai, gue Rayan dan gue dari kecil itu performatif parah—suka akting, suka nyanyi, suka bikin lagu.”</p>
           </div>
           <div class="flex items-center gap-2">
@@ -1582,7 +1582,7 @@
     animateDust();
 
     // =========================================================================
-    // SLIDE 01 — INTRO VIDEO PLAYER (SCRIPT P1.mp4) & DEVICE FILE PICKER
+    // SLIDE 01 — INTRO VIDEO PLAYER (SCRIPT P1_2.mp4) & DEVICE FILE PICKER
     // =========================================================================
     const introVideo = document.getElementById('introVideo');
     const videoTitleOverlay = document.getElementById('videoTitleOverlay');
@@ -1608,7 +1608,7 @@
       introVideo.classList.remove('hidden');
       introVideo.play().catch(() => {
         showPosterOverlay();
-        showToast('Select SCRIPT P1.mp4 via "LOAD VIDEO FILE FROM DEVICE" to play!');
+        showToast('Select SCRIPT P1_2.mp4 via "LOAD VIDEO FILE FROM DEVICE" to play!');
       });
     }
 
@@ -1622,7 +1622,7 @@
       if (!file) return;
       introVideo.src = URL.createObjectURL(file);
       introVideo.load();
-      await saveMediaBlob('script_p1_video', file);
+      await saveMediaBlob('script_p1_2_video', file);
       videoTitleOverlay.classList.add('hidden');
       introVideo.classList.remove('hidden');
       introVideo.play().catch(() => {});
@@ -1647,7 +1647,7 @@
     });
 
     async function restoreSavedVideo() {
-      const blob = await getMediaBlob('script_p1_video');
+      const blob = await getMediaBlob('script_p1_2_video');
       if (blob) {
         introVideo.src = URL.createObjectURL(blob);
         introVideo.load();

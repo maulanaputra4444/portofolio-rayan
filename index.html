@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en" style="--cursor-x: 636px; --cursor-y: 556px;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAYAN DRENALIN — STAGE UI // Acting &amp; Creative Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Oswald, Montserrat, Courier Prime -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Montserrat', 'sans-serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+          },
+          colors: {
+            stage: {
+              black: '#141212',
+              dark: '#1f1b1c',
+              cream: '#f6f1e6',
+              creamDark: '#e8dfcc',
+              purple: '#5c2d91',
+              crimson: '#d9262e',
+              curtain: '#8c161c',
+              gold: '#f4c430',
+              ink: '#161414',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --stage-black: #141212;
+      --stage-dark: #1f1b1c;
+      --stage-cream: #f6f1e6;
+      --stage-purple: #5c2d91;
+      --stage-crimson: #d9262e;
+      --stage-curtain: #8c161c;
+      --stage-gold: #f4c430;
+      --cursor-x: 50%;
+      --cursor-y: 50%;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--stage-black);
+      color: var(--stage-cream);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Cursor-tracking golden/purple spotlight radial glow */
+    #cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(
+        640px circle at var(--cursor-x) var(--cursor-y),
+        rgba(244, 196, 48, 0.12),
+        rgba(92, 45, 145, 0.10) 40%,
+        transparent 75%
+      );
+      transition: opacity 0.2s ease;
+    }
+
+    /* Ambient floating gold dust particles */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Permanent left and right velvet stage curtains framing the viewport */
+    .velvet-curtain-left,
+    .velvet-curtain-right {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 22px;
+      z-index: 25;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        90deg,
+        #3a0609 0px,
+        #8c161c 6px,
+        #d9262e 9px,
+        #540a0e 14px,
+        #2b0406 19px
+      );
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.92);
+    }
+    .velvet-curtain-left { left: 0; border-right: 2px solid rgba(244, 196, 48, 0.5); }
+    .velvet-curtain-right { right: 0; border-left: 2px solid rgba(244, 196, 48, 0.5); }
+
+    @media (min-width: 1024px) {
+      .velvet-curtain-left,
+      .velvet-curtain-right {
+        width: 38px;
+      }
+    }
+
+    /* Full-screen animated velvet curtain sweep transition */
+    .curtain-sweep {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: flex;
+    }
+    .sweep-panel {
+      width: 50%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #330508 0px,
+        #8c161c 16px,
+        #b01b22 24px,
+        #52090c 36px,
+        #240305 50px
+      );
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sweep-panel.left {
+      transform: translateX(-104%);
+      border-right: 4px solid #f4c430;
+    }
+    .sweep-panel.right {
+      transform: translateX(104%);
+      border-left: 4px solid #f4c430;
+    }
+    .curtain-sweep.closed .sweep-panel.left,
+    .curtain-sweep.closed .sweep-panel.right {
+      transform: translateX(0%);
+    }
+
+    /* Editorial Warm Cream Cards with Brutalist Offset Stage Shadows & 3D Tilt */
+    .cream-card {
+      background-color: #f6f1e6;
+      color: #161414;
+      border: 2.5px solid #161414;
+      box-shadow: 7px 7px 0px #8c161c;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+    .cream-card:hover {
+      box-shadow: 10px 10px 0px #f4c430;
+    }
+
+    .cream-card-purple {
+      background-color: #f6f1e6;
+      color: #161414;
+      border: 2.5px solid #161414;
+      box-shadow: 7px 7px 0px #5c2d91;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+    .cream-card-purple:hover {
+      box-shadow: 10px 10px 0px #f4c430;
+    }
+
+    /* Dynamic Spotlight Sheen on Hover */
+    .tilt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgba(255, 255, 255, 0.28),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Slide Visibility & Staggered Upward Entrance Animations */
+    .slide-section {
+      display: none;
+    }
+    .slide-section.active {
+      display: block;
+    }
+    .slide-section.active .stagger-item {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      animation: stageSlideUp 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide-section.active .stagger-item:nth-child(1) { animation-delay: 0.04s; }
+    .slide-section.active .stagger-item:nth-child(2) { animation-delay: 0.12s; }
+    .slide-section.active .stagger-item:nth-child(3) { animation-delay: 0.20s; }
+    .slide-section.active .stagger-item:nth-child(4) { animation-delay: 0.28s; }
+    .slide-section.active .stagger-item:nth-child(5) { animation-delay: 0.36s; }
+
+    @keyframes stageSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Spinning Sunburst & Floating Gold Crown Animations */
+    @keyframes sunburstSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .sunburst-spin {
+      animation: sunburstSpin 44s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes crownFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    .crown-float {
+      animation: crownFloat 3s ease-in-out infinite;
+    }
+
+    /* Inline Edit Mode Highlights */
+    body.edit-mode [data-editable] {
+      outline: 2px dashed #f4c430;
+      outline-offset: 3px;
+      background-color: rgba(244, 196, 48, 0.18);
+      border-radius: 6px;
+      cursor: text;
+    }
+    body.edit-mode [data-editable]:focus {
+      outline: 2px solid #d9262e;
+      background-color: rgba(244, 196, 48, 0.30);
+    }
+
+    .photo-upload-badge {
+      opacity: 0.78;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .photo-slot:hover .photo-upload-badge,
+    body.edit-mode .photo-upload-badge {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    /* Perforated ADMIT ONE Ticket Styling */
+    .admit-ticket {
+      background: #f6f1e6;
+      color: #161414;
+      border: 3px solid #f4c430;
+      box-shadow: 8px 8px 0px #5c2d91;
+      position: relative;
+    }
+    .ticket-perf {
+      border-top: 3px dashed #8c161c;
+      position: relative;
+    }
+    .ticket-perf::before,
+    .ticket-perf::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: #141212;
+      border: 2.5px solid #f4c430;
+    }
+    .ticket-perf::before { left: -14px; }
+    .ticket-perf::after { right: -14px; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #141212; }
+    ::-webkit-scrollbar-thumb { background: #8c161c; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f4c430; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Montserrat, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:"Courier Prime", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.bottom-16{bottom:4rem}.bottom-2{bottom:0.5rem}.bottom-2\.5{bottom:0.625rem}.bottom-3{bottom:0.75rem}.left-0{left:0px}.right-0{right:0px}.right-2{right:0.5rem}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.right-6{right:1.5rem}.top-0{top:0px}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-7{margin-top:1.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.aspect-\[16\/9\]{aspect-ratio:16/9}.aspect-\[4\/3\]{aspect-ratio:4/3}.aspect-video{aspect-ratio:16 / 9}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-64{height:16rem}.h-8{height:2rem}.h-\[150\%\]{height:150%}.h-full{height:100%}.max-h-\[60vh\]{max-height:60vh}.min-h-\[310px\]{min-height:310px}.w-16{width:4rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-3\/4{width:75%}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[150\%\]{width:150%}.w-auto{width:auto}.w-full{width:100%}.min-w-\[240px\]{min-width:240px}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-16{--tw-translate-y:4rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-\[\#161414\]{--tw-border-opacity:1;border-color:rgb(22 20 20 / var(--tw-border-opacity, 1))}.border-\[\#161414\]\/15{border-color:rgb(22 20 20 / 0.15)}.border-\[\#161414\]\/20{border-color:rgb(22 20 20 / 0.2)}.border-\[\#f4c430\]{--tw-border-opacity:1;border-color:rgb(244 196 48 / var(--tw-border-opacity, 1))}.border-\[\#f4c430\]\/35{border-color:rgb(244 196 48 / 0.35)}.border-\[\#f4c430\]\/40{border-color:rgb(244 196 48 / 0.4)}.border-\[\#f4c430\]\/50{border-color:rgb(244 196 48 / 0.5)}.border-\[\#f4c430\]\/60{border-color:rgb(244 196 48 / 0.6)}.border-\[\#f4c430\]\/70{border-color:rgb(244 196 48 / 0.7)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-\[\#141212\]{--tw-bg-opacity:1;background-color:rgb(20 18 18 / var(--tw-bg-opacity, 1))}.bg-\[\#141212\]\/90{background-color:rgb(20 18 18 / 0.9)}.bg-\[\#141212\]\/95{background-color:rgb(20 18 18 / 0.95)}.bg-\[\#161414\]{--tw-bg-opacity:1;background-color:rgb(22 20 20 / var(--tw-bg-opacity, 1))}.bg-\[\#1f1b1c\]{--tw-bg-opacity:1;background-color:rgb(31 27 28 / var(--tw-bg-opacity, 1))}.bg-\[\#5c2d91\]{--tw-bg-opacity:1;background-color:rgb(92 45 145 / var(--tw-bg-opacity, 1))}.bg-\[\#8c161c\]{--tw-bg-opacity:1;background-color:rgb(140 22 28 / var(--tw-bg-opacity, 1))}.bg-\[\#d9262e\]{--tw-bg-opacity:1;background-color:rgb(217 38 46 / var(--tw-bg-opacity, 1))}.bg-\[\#e8dfcc\]{--tw-bg-opacity:1;background-color:rgb(232 223 204 / var(--tw-bg-opacity, 1))}.bg-\[\#f4c430\]{--tw-bg-opacity:1;background-color:rgb(244 196 48 / var(--tw-bg-opacity, 1))}.bg-\[\#f6f1e6\]{--tw-bg-opacity:1;background-color:rgb(246 241 230 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.bg-white\/30{background-color:rgb(255 255 255 / 0.3)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#1f1b1c\]{--tw-gradient-from:#1f1b1c var(--tw-gradient-from-position);--tw-gradient-to:rgb(31 27 28 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#261216\]{--tw-gradient-from:#261216 var(--tw-gradient-from-position);--tw-gradient-to:rgb(38 18 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#8c161c\]{--tw-gradient-from:#8c161c var(--tw-gradient-from-position);--tw-gradient-to:rgb(140 22 28 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#141212\]{--tw-gradient-to:rgb(20 18 18 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #141212 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#5c2d91\]{--tw-gradient-to:rgb(92 45 145 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #5c2d91 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#1d1229\]{--tw-gradient-to:#1d1229 var(--tw-gradient-to-position)}.to-\[\#241336\]{--tw-gradient-to:#241336 var(--tw-gradient-to-position)}.to-\[\#8c161c\]{--tw-gradient-to:#8c161c var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-2\.5{padding-bottom:0.625rem}.pb-20{padding-bottom:5rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Oswald, sans-serif}.font-mono{font-family:"Courier Prime", monospace}.font-sans{font-family:Montserrat, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#161414\]{--tw-text-opacity:1;color:rgb(22 20 20 / var(--tw-text-opacity, 1))}.text-\[\#5c2d91\]{--tw-text-opacity:1;color:rgb(92 45 145 / var(--tw-text-opacity, 1))}.text-\[\#8c161c\]{--tw-text-opacity:1;color:rgb(140 22 28 / var(--tw-text-opacity, 1))}.text-\[\#f4c430\]{--tw-text-opacity:1;color:rgb(244 196 48 / var(--tw-text-opacity, 1))}.text-\[\#f6f1e6\]{--tw-text-opacity:1;color:rgb(246 241 230 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-15{opacity:0.15}.opacity-25{opacity:0.25}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_22px_60px_rgba\(0\2c 0\2c 0\2c 0\.92\)\]{--tw-shadow:0 22px 60px rgba(0,0,0,0.92);--tw-shadow-colored:0 22px 60px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_24px_70px_rgba\(0\2c 0\2c 0\2c 0\.88\)\]{--tw-shadow:0 24px 70px rgba(0,0,0,0.88);--tw-shadow-colored:0 24px 70px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[4px_4px_0_\#161414\]{--tw-shadow:4px 4px 0 #161414;--tw-shadow-colored:4px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[4px_4px_0_\#8c161c\]{--tw-shadow:4px 4px 0 #8c161c;--tw-shadow-colored:4px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[6px_6px_0_\#f4c430\]{--tw-shadow:6px 6px 0 #f4c430;--tw-shadow-colored:6px 6px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow-\[0_4px_0_\#8c161c\]{--tw-drop-shadow:drop-shadow(0 4px 0 #8c161c);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_5px_0_\#8c161c\]{--tw-drop-shadow:drop-shadow(0 5px 0 #8c161c);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[4px_4px_0_\#8c161c\]{--tw-drop-shadow:drop-shadow(4px 4px 0 #8c161c);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[5px_5px_0_\#8c161c\]{--tw-drop-shadow:drop-shadow(5px 5px 0 #8c161c);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[6px_6px_0_\#8c161c\]{--tw-drop-shadow:drop-shadow(6px 6px 0 #8c161c);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-\[\#d9262e\] *::selection{--tw-bg-opacity:1;background-color:rgb(217 38 46 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#f4c430\] *::selection{--tw-text-opacity:1;color:rgb(244 196 48 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#d9262e\]::selection{--tw-bg-opacity:1;background-color:rgb(217 38 46 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#f4c430\]::selection{--tw-text-opacity:1;color:rgb(244 196 48 / var(--tw-text-opacity, 1))}.hover\:bg-\[\#6e37ad\]:hover{--tw-bg-opacity:1;background-color:rgb(110 55 173 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#8c161c\]:hover{--tw-bg-opacity:1;background-color:rgb(140 22 28 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#b51d24\]:hover{--tw-bg-opacity:1;background-color:rgb(181 29 36 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#d9262e\]:hover{--tw-bg-opacity:1;background-color:rgb(217 38 46 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ffd654\]:hover{--tw-bg-opacity:1;background-color:rgb(255 214 84 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:text-\[\#f4c430\]:hover{--tw-text-opacity:1;color:rgb(244 196 48 / var(--tw-text-opacity, 1))}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:rotate-6{--tw-rotate:6deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:col-span-5{grid-column:span 5 / span 5}.sm\:col-span-7{grid-column:span 7 / span 7}.sm\:h-14{height:3.5rem}.sm\:h-16{height:4rem}.sm\:w-20{width:5rem}.sm\:w-24{width:6rem}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:px-12{padding-left:3rem;padding-right:3rem}.sm\:px-14{padding-left:3.5rem;padding-right:3.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:p-14{padding:3.5rem}.lg\:px-16{padding-left:4rem;padding-right:4rem}.lg\:px-20{padding-left:5rem;padding-right:5rem}.lg\:text-8xl{font-size:6rem;line-height:1}}@media (min-width: 1280px){.xl\:flex{display:flex}}</style></head>
+<body class="selection:bg-[#d9262e] selection:text-[#f4c430] edit-mode">
+
+  <!-- Cursor-Tracking Spotlight & Ambient Dust Particles -->
+  <div id="cursor-spotlight" aria-hidden="true"></div>
+  <canvas id="dust-canvas" aria-hidden="true" width="948" height="828"></canvas>
+
+  <!-- Permanent Left & Right Velvet Stage Curtains -->
+  <div class="velvet-curtain-left" aria-hidden="true"></div>
+  <div class="velvet-curtain-right" aria-hidden="true"></div>
+
+  <!-- Full-Screen Animated Velvet Curtain Sweep Overlay -->
+  <div id="curtain-sweep" class="curtain-sweep" aria-hidden="true">
+    <div class="sweep-panel left"></div>
+    <div class="sweep-panel right"></div>
+  </div>
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast" class="fixed bottom-16 right-6 z-50 pointer-events-none transition-all duration-300 bg-[#1f1b1c] border-2 border-[#f4c430] text-[#f6f1e6] px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 translate-y-16 opacity-0">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#f4c430] animate-ping"></span>
+    <span id="toast-msg" class="font-mono text-xs font-bold tracking-wide">Photo uploaded &amp; saved!</span>
+  </div>
+
+  <!-- Top Stage Navigation & Live Editing Toolbar -->
+  <header class="sticky top-0 z-40 bg-[#141212]/95 backdrop-blur-md border-b border-[#f4c430]/35 px-7 sm:px-12 lg:px-16 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity -->
+      <button onclick="goToSlide(1)" class="flex items-center gap-2.5 text-left group">
+        <span class="w-8 h-8 rounded-lg bg-[#8c161c] border-2 border-[#f4c430] flex items-center justify-center font-display font-bold text-[#f4c430] text-lg group-hover:rotate-6 transition-transform">
+          R
+        </span>
+        <div>
+          <p class="font-display font-bold tracking-wider text-sm sm:text-base text-[#f6f1e6] leading-none">
+            RAYAN DRENALIN <span class="text-[#f4c430]">// STAGE UI</span>
+          </p>
+          <p class="font-mono text-[10px] text-gray-400 tracking-widest uppercase mt-0.5">
+            Universitas Indonesia • Acting &amp; Creative Portfolio
+          </p>
+        </div>
+      </button>
+
+      <!-- Slide Quick-Jump Pills (01 — 08) -->
+      <nav aria-label="Slide Navigation" class="hidden xl:flex items-center gap-1 bg-[#1f1b1c] px-2.5 py-1 rounded-full border border-white/10">
+        <button onclick="goToSlide(1)" data-nav="1" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all text-gray-300">01 Intro</button>
+        <button onclick="goToSlide(2)" data-nav="2" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all text-gray-300">02 Cover</button>
+        <button onclick="goToSlide(3)" data-nav="3" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all text-gray-300">03 Lead</button>
+        <button onclick="goToSlide(4)" data-nav="4" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all text-gray-300">04 Org</button>
+        <button onclick="goToSlide(5)" data-nav="5" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all text-gray-300">05 Acting</button>
+        <button onclick="goToSlide(6)" data-nav="6" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all text-gray-300">06 Stage</button>
+        <button onclick="goToSlide(7)" data-nav="7" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all bg-[#8c161c] text-[#f4c430] border border-[#f4c430]/60">07 SMA</button>
+        <button onclick="goToSlide(8)" data-nav="8" class="nav-pill px-2.5 py-1 rounded-full font-mono text-xs font-bold transition-all text-gray-300">08 Thanks</button>
+      </nav>
+
+      <!-- Edit Text / Photos Toggle & Slide Counter -->
+      <div class="flex items-center gap-2">
+        <button id="edit-mode-btn" onclick="toggleEditMode()" class="px-3.5 py-1.5 rounded-xl bg-[#8c161c] hover:bg-[#6e37ad] text-[#f6f1e6] border border-[#f4c430]/70 font-mono text-xs font-bold tracking-wide flex items-center gap-1.5 transition-all shadow">
+          <span class="w-2 h-2 rounded-full bg-[#f4c430]" id="edit-dot"></span>
+          <span id="edit-mode-label">Editing: ON (Save)</span>
+        </button>
+
+        <button onclick="resetAllEdits()" title="Reset saved text, photos &amp; video" class="px-2.5 py-1.5 rounded-xl bg-[#1f1b1c] hover:bg-[#8c161c] text-gray-300 hover:text-[#f4c430] border border-white/15 font-mono text-xs font-bold transition-colors">
+          Reset
+        </button>
+
+        <div class="flex items-center gap-1 bg-[#1f1b1c] border border-white/15 rounded-xl p-1">
+          <button onclick="prevSlide()" aria-label="Previous Slide" class="p-1.5 rounded-lg hover:bg-[#8c161c] text-[#f6f1e6] transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+          </button>
+          <span id="slide-counter" class="font-mono text-xs font-bold text-[#f4c430] px-1.5">07 / 08</span>
+          <button onclick="nextSlide()" aria-label="Next Slide" class="p-1.5 rounded-lg hover:bg-[#8c161c] text-[#f6f1e6] transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage Viewport -->
+  <main class="relative z-10 max-w-7xl mx-auto px-8 sm:px-14 lg:px-20 pt-5 pb-20">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 01 — INTRO VIDEO SHOWCASE (SCRIPT P1.mp4)                       -->
+    <!-- ===================================================================== -->
+    <section id="slide-1" class="slide-section">
+      <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-[#f4c430]/35 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-md bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">01 // INTRO VIDEO</span>
+          <span class="font-mono text-xs font-bold text-gray-200 tracking-wider">SCRIPT P1.MP4 (00:50)</span>
+        </div>
+        <span class="font-mono text-xs font-bold text-[#f4c430]">01 / 08</span>
+      </div>
+
+      <!-- Center 16:9 Stage Video Player & Drag-and-Drop Zone -->
+      <div id="videoDropZone" class="stagger-item rounded-2xl border-4 border-[#f4c430] bg-[#1f1b1c] shadow-[0_22px_60px_rgba(0,0,0,0.92)] overflow-hidden">
+        <!-- Top Curtain Valance Strip -->
+        <div class="h-2.5 w-full bg-gradient-to-r from-[#8c161c] via-[#5c2d91] to-[#8c161c] border-b border-[#f4c430]/50"></div>
+
+        <!-- 16:9 Video Stage -->
+        <div id="videoStageContainer" class="relative aspect-video w-full max-h-[60vh] bg-[#141212] flex items-center justify-center overflow-hidden">
+          <!-- HTML5 Video Element Wired to src="SCRIPT P1.mp4" -->
+          <video id="introVideo" src="assets/video/SCRIPT P1.mp4" onerror="showPosterOverlay();" controls="" playsinline="" preload="metadata" class="w-full h-full object-contain bg-black"></video>
+
+          <!-- Animated Theatrical Title Overlay (Visible before video plays or while loading local file) -->
+          <div id="videoTitleOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-[#261216] via-[#141212] to-[#1d1229] hidden">
+            <!-- Spinning Sunburst SVG -->
+            <svg class="absolute w-[150%] h-[150%] opacity-25 sunburst-spin pointer-events-none" viewBox="0 0 400 400">
+              <g transform="translate(200,200)">
+                <polygon points="0,0 -15,-200 15,-200" fill="#f4c430"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#d9262e" transform="rotate(30)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#f6f1e6" transform="rotate(60)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#f4c430" transform="rotate(90)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#d9262e" transform="rotate(120)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#f6f1e6" transform="rotate(150)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#f4c430" transform="rotate(180)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#d9262e" transform="rotate(210)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#f6f1e6" transform="rotate(240)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#f4c430" transform="rotate(270)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#d9262e" transform="rotate(300)"></polygon>
+                <polygon points="0,0 -15,-200 15,-200" fill="#f6f1e6" transform="rotate(330)"></polygon>
+              </g>
+            </svg>
+
+            <!-- Floating Gold Crown -->
+            <div class="relative z-10 crown-float mb-2">
+              <svg class="w-16 h-12 sm:w-20 sm:h-14 drop-shadow-[0_4px_0_#8c161c]" viewBox="0 0 120 80" fill="none">
+                <path d="M14 64 L8 22 L38 42 L60 12 L82 42 L112 22 L106 64 Z" fill="#f4c430" stroke="#161414" stroke-width="5" stroke-linejoin="round"></path>
+                <circle cx="8" cy="18" r="5" fill="#f4c430" stroke="#161414" stroke-width="3"></circle>
+                <circle cx="60" cy="9" r="6" fill="#f4c430" stroke="#161414" stroke-width="3"></circle>
+                <circle cx="112" cy="18" r="5" fill="#f4c430" stroke="#161414" stroke-width="3"></circle>
+              </svg>
+            </div>
+
+            <!-- Theatrical Title Overlay Text -->
+            <div class="relative z-10 space-y-2">
+              <h1 data-editable="" data-key="s1-title" class="font-display font-bold text-5xl sm:text-7xl tracking-wider text-[#f6f1e6] uppercase leading-none drop-shadow-[5px_5px_0_#8c161c]" contenteditable="true">
+                RAYAN
+              </h1>
+              <div class="inline-block px-4 py-1 bg-[#d9262e] border-2 border-[#f4c430] rounded-lg shadow-[4px_4px_0_#161414]">
+                <p data-editable="" data-key="s1-sub" class="font-display font-bold text-base sm:text-xl tracking-widest text-[#f4c430] uppercase" contenteditable="true">
+                  HAI, GUE RAYAN.
+                </p>
+              </div>
+            </div>
+
+            <!-- Prominent PLAY SCRIPT P1.MP4 & LOAD VIDEO FILE FROM DEVICE Buttons -->
+            <div class="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-3">
+              <button id="playScriptBtn" onclick="playIntroVideo()" class="px-5 py-2.5 rounded-xl bg-[#d9262e] hover:bg-[#b51d24] text-[#f4c430] border-2 border-[#f4c430] font-display font-bold text-sm sm:text-base tracking-wider uppercase flex items-center gap-2 shadow-[4px_4px_0_#161414] transition-transform active:translate-y-0.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                <span>PLAY SCRIPT P1.MP4</span>
+              </button>
+
+              <label class="cursor-pointer px-5 py-2.5 rounded-xl bg-[#f4c430] hover:bg-[#ffd654] text-[#161414] border-2 border-[#161414] font-display font-bold text-sm sm:text-base tracking-wider uppercase flex items-center gap-2 shadow-[4px_4px_0_#8c161c] transition-transform active:translate-y-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                <span>LOAD VIDEO FILE FROM DEVICE</span>
+                <input id="videoFileInput" type="file" accept="video/mp4,video/quicktime,video/*" class="hidden">
+              </label>
+            </div>
+
+            <p id="videoHelperHint" class="relative z-10 font-mono text-[11px] text-gray-300 mt-3 max-w-xl">
+              Place <span class="text-[#f4c430] font-bold">SCRIPT P1.mp4</span> inside <span class="text-[#f4c430] font-bold">assets/video/</span> or drag &amp; drop the file onto this stage.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Stage Caption & Quick Video Bar -->
+        <div class="bg-[#161414] border-t-2 border-[#f4c430]/40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-1 min-w-[240px]">
+            <span class="px-2 py-0.5 rounded bg-[#8c161c] text-[#f4c430] font-mono text-[11px] font-bold shrink-0">SCRIPT P1.mp4</span>
+            <p id="syncedCaptionText" class="font-sans font-semibold text-xs sm:text-sm text-[#f6f1e6]">“Hai, gue Rayan dan gue dari kecil itu performatif parah—suka akting, suka nyanyi, suka bikin lagu.”</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="showPosterOverlay()" class="px-3 py-1.5 rounded-lg bg-[#1f1b1c] hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">
+              Show Title Card
+            </button>
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#5c2d91] hover:bg-[#6e37ad] border border-[#f4c430]/60 font-mono text-xs font-bold text-[#f6f1e6]">
+              Swap Video File
+              <input type="file" accept="video/mp4,video/quicktime,video/*" class="hidden" onchange="loadVideoFromFile(this.files[0])">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 02 — PORTFOLIO COVER                                            -->
+    <!-- ===================================================================== -->
+    <section id="slide-2" class="slide-section">
+      <div class="stagger-item flex items-center justify-between mb-5 border-b border-[#f4c430]/35 pb-2.5">
+        <span class="px-3 py-1 rounded-md bg-[#5c2d91] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">02 // PORTFOLIO COVER</span>
+        <span class="font-mono text-xs font-bold text-[#f4c430]">02 / 08</span>
+      </div>
+
+      <div class="stagger-item relative rounded-3xl border-4 border-[#f4c430] bg-gradient-to-br from-[#1f1b1c] via-[#141212] to-[#241336] p-8 sm:p-12 lg:p-14 text-center shadow-[0_24px_70px_rgba(0,0,0,0.88)] overflow-hidden">
+        <!-- Rotating Background Spotlight Rays -->
+        <svg class="absolute inset-0 w-full h-full opacity-15 sunburst-spin pointer-events-none" viewBox="0 0 400 400">
+          <g transform="translate(200,200)">
+            <polygon points="0,0 -14,-220 14,-220" fill="#f4c430"></polygon>
+            <polygon points="0,0 -14,-220 14,-220" fill="#8c161c" transform="rotate(45)"></polygon>
+            <polygon points="0,0 -14,-220 14,-220" fill="#5c2d91" transform="rotate(90)"></polygon>
+            <polygon points="0,0 -14,-220 14,-220" fill="#f4c430" transform="rotate(135)"></polygon>
+            <polygon points="0,0 -14,-220 14,-220" fill="#8c161c" transform="rotate(180)"></polygon>
+            <polygon points="0,0 -14,-220 14,-220" fill="#5c2d91" transform="rotate(225)"></polygon>
+            <polygon points="0,0 -14,-220 14,-220" fill="#f4c430" transform="rotate(270)"></polygon>
+            <polygon points="0,0 -14,-220 14,-220" fill="#8c161c" transform="rotate(315)"></polygon>
+          </g>
+        </svg>
+
+        <!-- Gold Crown Icon -->
+        <div class="relative z-10 inline-flex justify-center crown-float mb-3">
+          <svg class="w-20 h-14 sm:w-24 sm:h-16 drop-shadow-[0_5px_0_#8c161c]" viewBox="0 0 120 80" fill="none">
+            <path d="M14 64 L8 22 L38 42 L60 12 L82 42 L112 22 L106 64 Z" fill="#f4c430" stroke="#161414" stroke-width="5" stroke-linejoin="round"></path>
+            <circle cx="8" cy="18" r="5" fill="#f4c430" stroke="#161414" stroke-width="3"></circle>
+            <circle cx="60" cy="9" r="6" fill="#f4c430" stroke="#161414" stroke-width="3"></circle>
+            <circle cx="112" cy="18" r="5" fill="#f4c430" stroke="#161414" stroke-width="3"></circle>
+          </svg>
+        </div>
+
+        <!-- Badge -->
+        <div class="relative z-10 mb-4">
+          <span data-editable="" data-key="s2-badge" class="inline-block px-5 py-1.5 rounded-full bg-[#5c2d91] border-2 border-[#f4c430] font-mono text-xs sm:text-sm font-bold tracking-widest text-[#f6f1e6] uppercase shadow-[4px_4px_0_#161414]" contenteditable="true">
+            STAGE UI // ACTING &amp; CREATIVE PORTFOLIO
+          </span>
+        </div>
+
+        <!-- Giant Headline -->
+        <h1 data-editable="" data-key="s2-name" class="relative z-10 font-display font-bold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#f6f1e6] uppercase leading-none drop-shadow-[6px_6px_0_#8c161c]" contenteditable="true">
+          RAYAN DRENALIN
+        </h1>
+
+        <!-- Crimson & Gold Divider Rules -->
+        <div class="relative z-10 max-w-md mx-auto mt-4 mb-6 space-y-1.5">
+          <div class="h-2 w-full rounded-full bg-[#d9262e]"></div>
+          <div class="h-1.5 w-3/4 mx-auto rounded-full bg-[#f4c430]"></div>
+        </div>
+
+        <!-- Editable Cream Badge -->
+        <div class="relative z-10 my-5">
+          <div data-editable="" data-key="s2-divisi" class="inline-block px-6 py-3 rounded-xl bg-[#f6f1e6] text-[#161414] border-2 border-[#161414] font-mono text-sm sm:text-base font-bold tracking-wide shadow-[6px_6px_0_#f4c430]" contenteditable="true">
+            PROMATES 25 [2506546535]</div>
+        </div>
+
+        <!-- Highlight Ticker & Subtitle -->
+        <div class="relative z-10 max-w-4xl mx-auto mt-7 pt-5 border-t border-[#f4c430]/35 space-y-2">
+          <p data-editable="" data-key="s2-ticker" class="font-display font-semibold text-base sm:text-xl tracking-wider text-[#f4c430] uppercase" contenteditable="true">WHO IS RAYAN DRENALIN?</p>
+          <p data-editable="" data-key="s2-subtitle" class="font-mono text-xs sm:text-sm text-gray-300 tracking-widest uppercase" contenteditable="true">
+            Actor • Campaign Talent • Director • Event Decor • Vocalist • Music &amp; Sound
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 03 — COLLEGE CREATIVE LEADERSHIP (UI 2025—2026)                 -->
+    <!-- ===================================================================== -->
+    <section id="slide-3" class="slide-section">
+      <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-[#f4c430]/35 pb-2.5">
+        <div>
+          <span class="px-3 py-1 rounded-md bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">03 // COLLEGE CREATIVE LEADERSHIP</span>
+          <span class="ml-2 font-mono text-xs text-gray-300">UNIVERSITAS INDONESIA • 2025—2026</span>
+        </div>
+        <span class="font-mono text-xs font-bold text-[#f4c430]">03 / 08</span>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Row 1: Head of Theatre — Media Experience 2026 / Medex '26 -->
+        <article class="stagger-item cream-card-purple tilt-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-3.5">
+            <!-- Photo Frame 1: WITH THEATRE STAFF -->
+            <div class="space-y-1">
+              <div class="photo-slot relative aspect-[4/3] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s3-theatre-staff">
+                <img class="slot-img w-full h-full object-cover" alt="With Theatre Staff" src="assets/photos/s3-theatre-staff.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+                <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                  <rect width="320" height="240" fill="#1f1b1c"></rect>
+                  <polygon points="160,0 40,240 280,240" fill="#5c2d91" opacity="0.30"></polygon>
+                  <circle cx="95" cy="112" r="18" fill="#f6f1e6"></circle>
+                  <path d="M68 182 C68 148 122 148 122 182 Z" fill="#8c161c"></path>
+                  <circle cx="160" cy="102" r="21" fill="#f4c430"></circle>
+                  <path d="M128 182 C128 142 192 142 192 182 Z" fill="#5c2d91"></path>
+                  <circle cx="225" cy="112" r="18" fill="#f6f1e6"></circle>
+                  <path d="M198 182 C198 148 252 148 252 182 Z" fill="#d9262e"></path>
+                  <rect x="0" y="182" width="320" height="58" fill="#141212"></rect>
+                  <text x="160" y="215" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="16" font-weight="bold" letter-spacing="2">MEDEX '26 CREW</text>
+                </svg>
+                <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                  + Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+                </label>
+              </div>
+              <p class="font-mono text-[11px] font-bold text-center text-[#5c2d91] uppercase">WITH THEATRE STAFF</p>
+            </div>
+
+            <!-- Photo Frame 2: THE STAGE RESULT -->
+            <div class="space-y-1">
+              <div class="photo-slot relative aspect-[4/3] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s3-theatre-result">
+                <img class="slot-img w-full h-full object-cover" alt="The Stage Result" src="assets/photos/s3-theatre-result.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+                <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                  <rect width="320" height="240" fill="#141212"></rect>
+                  <path d="M0 0 H55 Q35 120 65 240 H0 Z" fill="#8c161c"></path>
+                  <path d="M320 0 H265 Q285 120 255 240 H320 Z" fill="#8c161c"></path>
+                  <polygon points="160,15 85,195 235,195" fill="#f4c430" opacity="0.22"></polygon>
+                  <circle cx="135" cy="112" r="24" fill="#f6f1e6" stroke="#161414" stroke-width="3"></circle>
+                  <path d="M125 117 Q135 129 145 117" stroke="#8c161c" stroke-width="3" fill="none"></path>
+                  <circle cx="185" cy="119" r="24" fill="#f4c430" stroke="#161414" stroke-width="3"></circle>
+                  <path d="M175 127 Q185 117 195 127" stroke="#161414" stroke-width="3" fill="none"></path>
+                  <rect x="0" y="182" width="320" height="58" fill="#1f1b1c"></rect>
+                  <text x="160" y="215" text-anchor="middle" fill="#f6f1e6" font-family="Oswald, sans-serif" font-size="16" font-weight="bold" letter-spacing="2">THE STAGE RESULT</text>
+                </svg>
+                <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                  + Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+                </label>
+              </div>
+              <p class="font-mono text-[11px] font-bold text-center text-[#8c161c] uppercase">THE STAGE RESULT</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-2.5">
+            <span class="inline-block px-3 py-0.5 rounded bg-[#5c2d91] text-[#f4c430] font-mono text-xs font-bold uppercase">
+              01 // THEATRE DIRECTION &amp; CUES
+            </span>
+            <h2 data-editable="" data-key="s3-r1-title" class="font-display font-bold text-2xl sm:text-3xl text-[#161414] uppercase leading-tight" contenteditable="true">
+              HEAD OF THEATRE — MEDIA EXPERIENCE 2026 (MEDEX '26)
+            </h2>
+            <ul class="space-y-2 text-sm text-gray-800 leading-relaxed">
+              <li data-editable="" data-key="s3-r1-b1" contenteditable="true"><strong class="text-[#5c2d91]">Directing &amp; Casting:</strong> Led the theatre team from early concept to the main stage show handling casting, script reading, stage blocking, and pacing.</li>
+              <li data-editable="" data-key="s3-r1-b2" contenteditable="true"><strong class="text-[#5c2d91]">Rehearsals &amp; Showtime Cues:</strong> Managed rehearsal schedules, worked with lighting and sound crews, and called cues live backstage during the show.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Row 2: Head of Decoration — Promates Market Vol. 2 / 2026 -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-3.5">
+            <!-- Photo Frame 1: WITH DECOR STAFF -->
+            <div class="space-y-1">
+              <div class="photo-slot relative aspect-[4/3] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s3-decor-staff">
+                <img class="slot-img w-full h-full object-cover" alt="With Decor Staff" src="assets/photos/s3-decor-staff.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+                <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                  <rect width="320" height="240" fill="#1f1b1c"></rect>
+                  <circle cx="145" cy="112" r="50" fill="#f6f1e6" stroke="#f4c430" stroke-width="4"></circle>
+                  <circle cx="125" cy="92" r="9" fill="#d9262e"></circle>
+                  <circle cx="155" cy="86" r="9" fill="#f4c430"></circle>
+                  <circle cx="174" cy="110" r="9" fill="#5c2d91"></circle>
+                  <circle cx="132" cy="130" r="9" fill="#10b981"></circle>
+                  <line x1="175" y1="152" x2="232" y2="62" stroke="#f4c430" stroke-width="8" stroke-linecap="round"></line>
+                  <rect x="0" y="182" width="320" height="58" fill="#141212"></rect>
+                  <text x="160" y="215" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="16" font-weight="bold" letter-spacing="2">WITH DECOR STAFF</text>
+                </svg>
+                <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                  + Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+                </label>
+              </div>
+              <p class="font-mono text-[11px] font-bold text-center text-[#8c161c] uppercase">WITH DECOR STAFF</p>
+            </div>
+
+            <!-- Photo Frame 2: THE DECOR RESULT -->
+            <div class="space-y-1">
+              <div class="photo-slot relative aspect-[4/3] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s3-decor-result">
+                <img class="slot-img w-full h-full object-cover" alt="The Decor Result" src="assets/photos/s3-decor-result.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+                <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                  <rect width="320" height="240" fill="#2a1715"></rect>
+                  <rect x="35" y="22" width="250" height="145" rx="6" fill="#c94a38" stroke="#f4c430" stroke-width="3"></rect>
+                  <rect x="35" y="73" width="250" height="44" fill="#26a673"></rect>
+                  <text x="160" y="58" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="22" font-weight="bold" letter-spacing="2">PROMATES</text>
+                  <text x="160" y="103" text-anchor="middle" fill="#f6f1e6" font-family="Oswald, sans-serif" font-size="20" font-weight="bold" letter-spacing="5">MARKET</text>
+                  <text x="160" y="148" text-anchor="middle" fill="#161414" font-family="Oswald, sans-serif" font-size="20" font-weight="bold" letter-spacing="3">2026 - VOL 2</text>
+                  <rect x="0" y="182" width="320" height="58" fill="#141212"></rect>
+                  <text x="160" y="215" text-anchor="middle" fill="#f6f1e6" font-family="Oswald, sans-serif" font-size="16" font-weight="bold" letter-spacing="2">THE DECOR RESULT</text>
+                </svg>
+                <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                  + Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+                </label>
+              </div>
+              <p class="font-mono text-[11px] font-bold text-center text-[#5c2d91] uppercase">THE DECOR RESULT</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-2.5">
+            <span class="inline-block px-3 py-0.5 rounded bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold uppercase">
+              02 // EVENT LAYOUT &amp; HAND-PAINTED BANNERS
+            </span>
+            <h2 data-editable="" data-key="s3-r2-title" class="font-display font-bold text-2xl sm:text-3xl text-[#161414] uppercase leading-tight" contenteditable="true">
+              HEAD OF DECORATION — PROMATES MARKET VOL. 2 (2026)
+            </h2>
+            <ul class="space-y-2 text-sm text-gray-800 leading-relaxed">
+              <li data-editable="" data-key="s3-r2-b1" contenteditable="true"><strong class="text-[#8c161c]">Event Layout &amp; Props:</strong> Planned the visual theme, booth setup, and props across the Promates Market event area. And handled everything else leading to D-Day</li>
+              <li data-editable="" data-key="s3-r2-b2" contenteditable="true"><font color="#8c161c"><strong>----------------------------------------------------------------------------------------------------------------------------------------------</strong></font></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 04 — COLLEGE ORGANIZATION & COMMITTEE (EXPANDED 2x2 GRID)       -->
+    <!-- ===================================================================== -->
+    <section id="slide-4" class="slide-section">
+      <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-[#f4c430]/35 pb-2.5">
+        <div>
+          <span class="px-3 py-1 rounded-md bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">04 // COLLEGE ORGANIZATION &amp; COMMITTEE</span>
+          <span class="ml-2 font-mono text-xs text-gray-300">UNIVERSITAS INDONESIA • 2025—2026</span>
+        </div>
+        <span class="font-mono text-xs font-bold text-[#f4c430]">04 / 08</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 01 // Media Partner — SEJALAN (Split Card with Photo Slot) -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-5 space-y-1">
+            <div class="photo-slot relative aspect-[4/3] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s4-medpar">
+              <img class="slot-img w-full h-full object-cover" alt="With Medpar Team — SEJALAN" src="assets/photos/s4-medpar.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 280 210" fill="none">
+                <rect width="280" height="210" fill="#1f1b1c"></rect>
+                <polygon points="140,0 25,210 255,210" fill="#8c161c" opacity="0.28"></polygon>
+                <circle cx="80" cy="96" r="16" fill="#f6f1e6"></circle>
+                <path d="M55 158 C55 128 105 128 105 158 Z" fill="#5c2d91"></path>
+                <circle cx="140" cy="90" r="18" fill="#f4c430"></circle>
+                <path d="M112 158 C112 124 168 124 168 158 Z" fill="#d9262e"></path>
+                <circle cx="200" cy="96" r="16" fill="#f6f1e6"></circle>
+                <path d="M175 158 C175 128 225 128 225 158 Z" fill="#8c161c"></path>
+                <rect x="0" y="158" width="280" height="52" fill="#141212"></rect>
+                <text x="140" y="188" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="14" font-weight="bold" letter-spacing="1.5">WITH MEDPAR TEAM</text>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <p class="font-mono text-[10px] font-bold text-center text-[#8c161c] uppercase">WITH MEDPAR TEAM</p>
+          </div>
+
+          <div class="sm:col-span-7 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold uppercase">
+                01 // MEDIA PARTNER
+              </span>
+              <span class="font-mono text-xs font-bold text-[#8c161c]">SEJALAN</span>
+            </div>
+            <h2 data-editable="" data-key="s4-c1-title" class="font-display font-bold text-2xl text-[#161414] uppercase leading-tight" contenteditable="true">
+              MEDIA PARTNER — SEJALAN
+            </h2>
+            <p data-editable="" data-key="s4-c1-role" class="text-sm text-gray-800" contenteditable="true">
+              <strong class="text-[#8c161c]">Role:</strong> Media Partner Staff / Liaison
+            </p>
+            <p data-editable="" data-key="s4-c1-desc" class="text-xs sm:text-sm text-gray-700 leading-relaxed" contenteditable="true">
+              Coordinated external media partnerships, managed promotional schedules, and executed cross-platform outreach to maximize event reach.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 05 — COLLEGE ACTING RANGE (THREE DIFFERENT CHARACTERS)          -->
+    <!-- ===================================================================== -->
+    <section id="slide-5" class="slide-section">
+      <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-[#f4c430]/35 pb-2.5">
+        <div>
+          <span class="px-3 py-1 rounded-md bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">05 // COLLEGE ACTING RANGE</span>
+          <span class="ml-2 font-mono text-xs text-gray-300">THREE DIFFERENT CHARACTERS</span>
+        </div>
+        <span class="font-mono text-xs font-bold text-[#f4c430]">05 / 08</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 1. ARIS • PRORIENTATION '26 -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-[#8c161c] text-[#f4c430] px-4 py-2 font-mono text-xs font-bold uppercase">
+              COOL &amp; ARROGANT ARTIST
+            </div>
+            <div class="photo-slot relative aspect-[4/3] bg-[#1f1b1c] overflow-hidden flex items-center justify-center" data-slot="s5-aris">
+              <img class="slot-img w-full h-full object-cover" alt="Aris — Prorientation '26" src="assets/photos/s5-aris.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                <rect width="320" height="240" fill="#1f1b1c"></rect>
+                <polygon points="160,0 50,240 270,240" fill="#d9262e" opacity="0.25"></polygon>
+                <path d="M90 240 L110 155 L210 155 L230 240 Z" fill="#d9262e"></path>
+                <path d="M135 155 L160 205 L185 155 Z" fill="#f6f1e6"></path>
+                <circle cx="160" cy="108" r="34" fill="#f6f1e6"></circle>
+                <path d="M124 102 Q160 65 196 102 Q192 75 160 72 Q128 75 124 102 Z" fill="#161414"></path>
+                <rect x="134" y="102" width="22" height="10" rx="2" fill="#161414"></rect>
+                <rect x="164" y="102" width="22" height="10" rx="2" fill="#161414"></rect>
+                <line x1="156" y1="106" x2="164" y2="106" stroke="#f4c430" stroke-width="3"></line>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <div class="p-5 space-y-2">
+              <h2 data-editable="" data-key="s5-c1-title" class="font-display font-bold text-2xl text-[#161414] uppercase" contenteditable="true">
+                ARIS • PRORIENTATION '26
+              </h2>
+              <p data-editable="" data-key="s5-c1-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+                <strong>Cool &amp; Arrogant Artist:</strong> Big body language, confident posture, dramatic gestures, and loud, expressive delivery.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-2.5 bg-[#e8dfcc] border-t border-[#161414]/20 font-mono text-xs font-bold text-[#8c161c]">
+            01 / BIG ENERGY &amp; EXPRESSIVE ACTING
+          </div>
+        </article>
+
+        <!-- 2. UJANG • UIARTX '26 -->
+        <article class="stagger-item cream-card-purple tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-[#5c2d91] text-[#f4c430] px-4 py-2 font-mono text-xs font-bold uppercase">
+              ABSURD STREET PERFORMER
+            </div>
+            <div class="photo-slot relative aspect-[4/3] bg-[#1f1b1c] overflow-hidden flex items-center justify-center" data-slot="s5-ujang">
+              <img class="slot-img w-full h-full object-cover" alt="Ujang — UIArtX '26" src="assets/photos/s5-ujang.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                <rect width="320" height="240" fill="#1f1b1c"></rect>
+                <polygon points="160,0 50,240 270,240" fill="#5c2d91" opacity="0.28"></polygon>
+                <path d="M95 240 L115 160 L205 160 L225 240 Z" fill="#4b5563"></path>
+                <circle cx="160" cy="115" r="32" fill="#f6f1e6"></circle>
+                <path d="M122 95 L135 68 L185 68 L198 95 Z" fill="#8c161c"></path>
+                <ellipse cx="160" cy="95" rx="46" ry="8" fill="#d9262e"></ellipse>
+                <circle cx="148" cy="112" r="4" fill="#161414"></circle>
+                <circle cx="174" cy="116" r="4" fill="#161414"></circle>
+                <ellipse cx="160" cy="130" rx="8" ry="6" fill="#8c161c"></ellipse>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <div class="p-5 space-y-2">
+              <h2 data-editable="" data-key="s5-c2-title" class="font-display font-bold text-2xl text-[#161414] uppercase" contenteditable="true">
+                UJANG • UIARTX '26
+              </h2>
+              <p data-editable="" data-key="s5-c2-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+                <strong>Absurd Street Performer:</strong> Zero-ego physical comedy, clumsy movements, funny facial expressions, and awkward timing.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-2.5 bg-[#e8dfcc] border-t border-[#161414]/20 font-mono text-xs font-bold text-[#5c2d91]">
+            02 / SILLY &amp; AWKWARD COMEDY
+          </div>
+        </article>
+
+        <!-- 3. JUANG • MEDEX '25 -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-[#161414] text-[#f4c430] px-4 py-2 font-mono text-xs font-bold uppercase">
+              SERIOUS &amp; CARING WORKAHOLIC
+            </div>
+            <div class="photo-slot relative aspect-[4/3] bg-[#1f1b1c] overflow-hidden flex items-center justify-center" data-slot="s5-juang">
+              <img class="slot-img w-full h-full object-cover" alt="Juang — Medex '25" src="assets/photos/s5-juang.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                <rect width="320" height="240" fill="#1f1b1c"></rect>
+                <polygon points="160,0 60,240 260,240" fill="#f4c430" opacity="0.18"></polygon>
+                <path d="M95 240 L112 160 L208 160 L225 240 Z" fill="#374151"></path>
+                <line x1="160" y1="160" x2="160" y2="240" stroke="#f4c430" stroke-width="2"></line>
+                <circle cx="160" cy="112" r="33" fill="#f6f1e6"></circle>
+                <path d="M126 105 Q160 68 194 105 Q190 78 160 76 Q130 78 126 105 Z" fill="#161414"></path>
+                <line x1="142" y1="108" x2="154" y2="108" stroke="#161414" stroke-width="3"></line>
+                <line x1="166" y1="108" x2="178" y2="108" stroke="#161414" stroke-width="3"></line>
+                <line x1="150" y1="128" x2="170" y2="128" stroke="#8c161c" stroke-width="3"></line>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <div class="p-5 space-y-2">
+              <h2 data-editable="" data-key="s5-c3-title" class="font-display font-bold text-2xl text-[#161414] uppercase" contenteditable="true">
+                JUANG • MEDEX '25
+              </h2>
+              <p data-editable="" data-key="s5-c3-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+                <strong>Serious &amp; Caring Workaholic:</strong> Calm, grounded acting focused on quiet emotion, realistic reactions, and realism.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-2.5 bg-[#e8dfcc] border-t border-[#161414]/20 font-mono text-xs font-bold text-[#161414]">
+            03 / QUIET EMOTION &amp; REALISM
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 06 — COLLEGE CAMPAIGN, STAGE & MUSIC ROLES                      -->
+    <!-- ===================================================================== -->
+    <section id="slide-6" class="slide-section">
+      <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-[#f4c430]/35 pb-2.5">
+        <div>
+          <span class="px-3 py-1 rounded-md bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">06 // COLLEGE CAMPAIGN, STAGE &amp; MUSIC ROLES</span>
+          <span class="ml-2 font-mono text-xs text-gray-300">UNIVERSITAS INDONESIA • 2025—2026</span>
+        </div>
+        <span class="font-mono text-xs font-bold text-[#f4c430]">06 / 08</span>
+      </div>
+
+      <!-- Featured Top Hero Card: NAVI — MAIN CHARACTER (UI FOR SCHOOL CAMPAIGN VIDEOS) -->
+      <article class="stagger-item cream-card-purple tilt-card rounded-2xl p-5 sm:p-6 mb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-5">
+          <div class="photo-slot relative aspect-[16/10] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s6-navi">
+            <img class="slot-img w-full h-full object-cover" alt="Navi — UI For School Campaign Videos" src="assets/photos/s6-navi.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+            <svg class="slot-svg w-full h-full hidden" viewBox="0 0 360 225" fill="none">
+              <rect width="360" height="225" fill="#141212"></rect>
+              <polygon points="180,0 40,225 320,225" fill="#f4c430" opacity="0.18"></polygon>
+              <rect x="20" y="18" width="320" height="189" rx="8" stroke="#f4c430" stroke-width="2" stroke-dasharray="6 4"></rect>
+              <circle cx="84" cy="40" r="6" fill="#d9262e"></circle>
+              <text x="98" y="45" fill="#f6f1e6" font-family="Courier Prime, monospace" font-size="12" font-weight="bold">REC // UI FOR SCHOOL CAMPAIGN</text>
+              <circle cx="180" cy="96" r="26" fill="#f6f1e6" stroke="#161414" stroke-width="3"></circle>
+              <path d="M152 92 Q180 60 208 92 Q204 68 180 66 Q156 68 152 92 Z" fill="#161414"></path>
+              <path d="M140 185 L155 130 L205 130 L220 185 Z" fill="#f4c430" stroke="#161414" stroke-width="3"></path>
+              <text x="180" y="202" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="16" font-weight="bold" letter-spacing="2">NAVI • MAIN CHARACTER</text>
+            </svg>
+            <label class="photo-upload-badge cursor-pointer absolute bottom-2.5 right-2.5 px-3 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[11px] font-bold">
+              + Campaign Still
+              <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-0.5 rounded bg-[#5c2d91] text-[#f4c430] font-mono text-xs font-bold uppercase">
+              FEATURED CAMPAIGN TALENT • UI FOR SCHOOL
+            </span>
+            <span class="px-2.5 py-0.5 rounded bg-[#f4c430] text-[#161414] font-mono text-xs font-bold uppercase">
+              MAIN CHARACTER
+            </span>
+          </div>
+          <h2 data-editable="" data-key="s6-navi-title" class="font-display font-bold text-2xl sm:text-3xl text-[#161414] uppercase leading-tight" contenteditable="true">
+            NAVI — MAIN CHARACTER (UI FOR SCHOOL CAMPAIGN VIDEOS)
+          </h2>
+          <p data-editable="" data-key="s6-navi-desc" class="text-sm text-gray-800 leading-relaxed" contenteditable="true">
+            Cast as talent playing <strong>Navi</strong>, a determined student who worked hard to enter <strong>Universitas Indonesia</strong>, serving as the <strong>main character</strong> across the official <em>UI For School</em> campaign videos—delivering grounded, relatable on-camera acting that captured academic grit, hope, and authentic student emotion.
+          </p>
+        </div>
+      </article>
+
+      <!-- Bottom 3-Column Grid: Character MC, Rayan "The Jorts", and Uncropped Nick -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 1. CHARACTER MC (STAGE HOST) — Aku Kau Dan Musik 2026 -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-[#8c161c] text-[#f4c430] px-4 py-2 font-mono text-xs font-bold uppercase">
+              AKU KAU DAN MUSIK 2026
+            </div>
+            <div class="photo-slot relative aspect-[4/3] bg-[#1f1b1c] overflow-hidden flex items-center justify-center" data-slot="s6-mc">
+              <img class="slot-img w-full h-full object-cover" alt="Character MC — Aku Kau Dan Musik 2026" src="assets/photos/s6-mc.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                <rect width="320" height="240" fill="#1f1b1c"></rect>
+                <polygon points="160,0 45,240 275,240" fill="#8c161c" opacity="0.30"></polygon>
+                <rect x="144" y="65" width="32" height="54" rx="16" fill="#f4c430" stroke="#161414" stroke-width="3"></rect>
+                <line x1="144" y1="84" x2="176" y2="84" stroke="#161414" stroke-width="2.5"></line>
+                <line x1="144" y1="98" x2="176" y2="98" stroke="#161414" stroke-width="2.5"></line>
+                <path d="M132 100 C132 135 188 135 188 100" stroke="#f6f1e6" stroke-width="4" fill="none"></path>
+                <line x1="160" y1="127" x2="160" y2="195" stroke="#f6f1e6" stroke-width="5"></line>
+                <rect x="125" y="195" width="70" height="10" rx="5" fill="#f4c430"></rect>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <div class="p-5 space-y-2">
+              <h2 data-editable="" data-key="s6-r1-title" class="font-display font-bold text-2xl text-[#161414] uppercase" contenteditable="true">
+                CHARACTER MC (STAGE HOST)
+              </h2>
+              <p data-editable="" data-key="s6-r1-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+                Hosted <strong>Aku Kau Dan Musik 2026</strong> fully in-character with natural jokes, crowd banter, and smooth transitions between live music acts.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-2.5 bg-[#e8dfcc] border-t border-[#161414]/20 font-mono text-xs font-bold text-[#8c161c]">
+            01 / IN-CHARACTER HOSTING
+          </div>
+        </article>
+
+        <!-- 2. RAYAN "THE JORTS" (VOCALIST) — Campus Music Stages -->
+        <article class="stagger-item cream-card-purple tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-[#5c2d91] text-[#f4c430] px-4 py-2 font-mono text-xs font-bold uppercase">
+              CAMPUS MUSIC STAGES
+            </div>
+            <div class="photo-slot relative aspect-[4/3] bg-[#1f1b1c] overflow-hidden flex items-center justify-center" data-slot="s6-jorts">
+              <img class="slot-img w-full h-full object-cover" alt="Rayan The Jorts Vocalist" src="assets/photos/s6-jorts.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 240" fill="none">
+                <rect width="320" height="240" fill="#1f1b1c"></rect>
+                <polygon points="80,0 10,240 160,240" fill="#5c2d91" opacity="0.35"></polygon>
+                <polygon points="240,0 160,240 310,240" fill="#d9262e" opacity="0.28"></polygon>
+                <path d="M115 165 L205 75" stroke="#f4c430" stroke-width="7" stroke-linecap="round"></path>
+                <ellipse cx="115" cy="165" rx="28" ry="20" transform="rotate(-45 115 165)" fill="#d9262e" stroke="#f6f1e6" stroke-width="3"></ellipse>
+                <path d="M215 65 Q235 85 215 105" stroke="#f4c430" stroke-width="3" fill="none"></path>
+                <path d="M228 55 Q255 85 228 115" stroke="#f4c430" stroke-width="3" fill="none"></path>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <div class="p-5 space-y-2">
+              <h2 data-editable="" data-key="s6-r2-title" class="font-display font-bold text-2xl text-[#161414] uppercase" contenteditable="true">
+                RAYAN “THE JORTS” (VOCALIST)
+              </h2>
+              <p data-editable="" data-key="s6-r2-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+                Lead vocalist for <strong>Rayan “The Jorts”</strong> across campus music stages—delivering high and fun stage energy, live vocals, and crowd interaction.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-2.5 bg-[#e8dfcc] border-t border-[#161414]/20 font-mono text-xs font-bold text-[#5c2d91]">
+            02 / LIVE BAND VOCALS &amp; ENERGY
+          </div>
+        </article>
+
+        <!-- 3. NICK (STAGE CHARACTER) — Prorientation Proplay 2026 (Uncropped object-fit: contain) -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-[#161414] text-[#f4c430] px-4 py-2 font-mono text-xs font-bold uppercase flex justify-between">
+              <span>PRORIENTATION PROPLAY 2026</span>
+              <span>FULL PORTRAIT</span>
+            </div>
+            <!-- Full-height uncropped portrait frame with object-fit: contain -->
+            <div class="photo-slot relative h-64 bg-[#1f1b1c] border-b-2 border-[#f4c430] overflow-hidden flex items-center justify-center p-2" data-slot="s6-nick">
+              <img class="slot-img h-full w-auto max-w-full object-contain rounded-lg border-2 border-[#f4c430]" style="object-fit: contain;" alt="Nick — Full Uncropped Portrait" src="assets/photos/s6-nick.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg h-full w-auto max-w-full rounded-lg border-2 border-[#f4c430] bg-[#141212] hidden" viewBox="0 0 140 260" fill="none">
+                <rect width="140" height="260" fill="#141212"></rect>
+                <circle cx="52" cy="24" r="9" fill="#b45309" stroke="#f4c430" stroke-width="2"></circle>
+                <circle cx="88" cy="24" r="9" fill="#b45309" stroke="#f4c430" stroke-width="2"></circle>
+                <circle cx="70" cy="44" r="18" fill="#f6f1e6"></circle>
+                <rect x="57" y="40" width="10" height="7" rx="1.5" stroke="#161414" stroke-width="2"></rect>
+                <rect x="73" y="40" width="10" height="7" rx="1.5" stroke="#161414" stroke-width="2"></rect>
+                <rect x="46" y="64" width="48" height="62" rx="6" fill="#d9f99d"></rect>
+                <polygon points="70,64 65,122 70,130 75,122" fill="#d9262e"></polygon>
+                <rect x="48" y="126" width="19" height="96" rx="4" fill="#d6c7b2"></rect>
+                <rect x="73" y="126" width="19" height="96" rx="4" fill="#d6c7b2"></rect>
+                <rect x="44" y="222" width="24" height="14" rx="5" fill="#5c2d91" stroke="#f4c430" stroke-width="1.5"></rect>
+                <rect x="72" y="222" width="24" height="14" rx="5" fill="#5c2d91" stroke="#f4c430" stroke-width="1.5"></rect>
+                <text x="70" y="252" text-anchor="middle" fill="#f4c430" font-family="Courier Prime, monospace" font-size="9" font-weight="bold">UNCROPPED 100%</text>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <div class="p-5 space-y-2">
+              <h2 data-editable="" data-key="s6-r3-title" class="font-display font-bold text-2xl text-[#161414] uppercase" contenteditable="true">
+                NICK (STAGE CHARACTER)
+              </h2>
+              <p data-editable="" data-key="s6-r3-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+                Played <strong>Nick</strong> in <em>Prorientation Proplay 2026</em>— a character who's careless and arrogant, and cocky</p>
+            </div>
+          </div>
+          <div class="px-5 py-2.5 bg-[#e8dfcc] border-t border-[#161414]/20 font-mono text-xs font-bold text-[#161414]">
+            03 / CHARACTER &amp; SCENE TIMING
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 07 — HIGH SCHOOL, FILM & INTERNSHIPS (2023—2025)                 -->
+    <!-- ===================================================================== -->
+    <section id="slide-7" class="slide-section active">
+      <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-[#f4c430]/35 pb-2.5">
+        <div>
+          <span class="px-3 py-1 rounded-md bg-[#5c2d91] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">07 // HIGH SCHOOL, FILM &amp; INTERNSHIPS</span>
+          <span class="ml-2 font-mono text-xs text-gray-300">SMKN 1 SIMPANG EMPAT • SANGGAR ANANDA • RANDOM WALK • GAMELAB</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="addHighSchoolRole()" class="px-3 py-1 rounded-lg bg-[#8c161c] hover:bg-[#d9262e] text-[#f4c430] border border-[#f4c430]/70 font-mono text-xs font-bold transition-transform active:scale-95">
+            + Add High School Role
+          </button>
+          <span class="font-mono text-xs font-bold text-[#f4c430]">07 / 08</span>
+        </div>
+      </div>
+
+      <!-- 3 × 2 Grid: School, On-Camera, Internships & Vocal Work -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 01 // Sanggar Ananda — Acting & Vocal Training (2023—2025) -->
+        <article class="stagger-item cream-card-purple tilt-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#5c2d91] text-[#f4c430] font-mono text-[11px] font-bold uppercase">
+                01 // 2023—2025 • ACTING CLASS
+              </span>
+            </div>
+            <div class="photo-slot relative aspect-[16/9] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s7-sanggar">
+              <img class="slot-img w-full h-full object-cover" alt="Sanggar Ananda Acting Class" src="assets/photos/s7-sanggar.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 180" fill="none">
+                <rect width="320" height="180" fill="#1f1b1c"></rect>
+                <polygon points="160,0 40,180 280,180" fill="#5c2d91" opacity="0.30"></polygon>
+                <circle cx="135" cy="82" r="20" fill="#f6f1e6" stroke="#161414" stroke-width="2.5"></circle>
+                <path d="M126 86 Q135 96 144 86" stroke="#8c161c" stroke-width="2.5" fill="none"></path>
+                <circle cx="185" cy="86" r="20" fill="#f4c430" stroke="#161414" stroke-width="2.5"></circle>
+                <path d="M176 93 Q185 84 194 93" stroke="#161414" stroke-width="2.5" fill="none"></path>
+                <text x="160" y="152" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="15" font-weight="bold" letter-spacing="1.5">SANGGAR ANANDA</text>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <h2 data-editable="" data-key="s7-p1-title" class="font-display font-bold text-xl text-[#161414] uppercase leading-snug" contenteditable="true">
+              SANGGAR ANANDA — ACTING TRAINING
+            </h2>
+            <p data-editable="" data-key="s7-p1-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+              Trained regularly at <strong>Sanggar Ananda (2023—2025)</strong> in acting fundamentals, character building, emotional truth, breath control, articulation, and ensemble improv.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[#161414]/15 font-mono text-[11px] font-bold text-[#5c2d91]">
+            ACTING &amp; VOCAL FUNDAMENTALS
+          </div>
+        </article>
+
+        <!-- 02 // Main Talent — DKV Promotional Short Film — SMKN 1 Simpang Empat (2024) -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#8c161c] text-[#f4c430] font-mono text-[11px] font-bold uppercase">
+                02 // 2024 • MAIN TALENT
+              </span>
+            </div>
+            <div class="photo-slot relative aspect-[16/9] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s7-dkv">
+              <img class="slot-img w-full h-full object-cover" alt="DKV Promotional Short Film — SMKN 1 Simpang Empat" src="assets/photos/s7-dkv.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 180" fill="none">
+                <rect width="320" height="180" fill="#141212"></rect>
+                <rect x="18" y="14" width="284" height="152" rx="6" stroke="#f4c430" stroke-width="2" stroke-dasharray="5 4"></rect>
+                <circle cx="48" cy="34" r="5" fill="#d9262e"></circle>
+                <text x="60" y="38" fill="#f6f1e6" font-family="Courier Prime, monospace" font-size="11" font-weight="bold">DKV SHORT FILM</text>
+                <text x="160" y="102" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="16" font-weight="bold" letter-spacing="1.5">SMKN 1 SIMPANG EMPAT</text>
+                <text x="160" y="124" text-anchor="middle" fill="#f6f1e6" font-family="Courier Prime, monospace" font-size="11">MAIN TALENT</text>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <h2 data-editable="" data-key="s7-p2-title" class="font-display font-bold text-xl text-[#161414] uppercase leading-snug" contenteditable="true">
+              DKV PROMO SHORT FILM — SMKN 1 SIMPANG EMPAT
+            </h2>
+            <p data-editable="" data-key="s7-p2-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+              Cast as one of the <strong>main talents</strong> in the official <strong>Promotional Short Film for DKV at SMKN 1 Simpang Empat</strong></p>
+          </div>
+          <div class="pt-2 border-t border-[#161414]/15 font-mono text-[11px] font-bold text-[#8c161c]">
+            MAIN TALENT • ON-CAMERA ACTING
+          </div>
+        </article>
+
+        <!-- 03 // Random Walk — Production Intern: Cam Op, Editor, Talent, Interviewer (2025) -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#8c161c] text-[#f4c430] font-mono text-[11px] font-bold uppercase">
+                03 // 2025 • PRODUCTION INTERNSHIP
+              </span>
+            </div>
+            <div class="photo-slot relative aspect-[16/9] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s7-randomwalk">
+              <img class="slot-img w-full h-full object-cover" alt="Random Walk internship — camera operator, editor, talent, interviewer" src="assets/photos/s7-randomwalk.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 180" fill="none">
+                <rect width="320" height="180" fill="#1f1b1c"></rect>
+                <polygon points="160,0 40,180 280,180" fill="#8c161c" opacity="0.30"></polygon>
+                <rect x="92" y="66" width="88" height="54" rx="8" fill="#f6f1e6" stroke="#161414" stroke-width="2.5"></rect>
+                <path d="M180 82 L214 66 L214 120 L180 104 Z" fill="#f4c430" stroke="#161414" stroke-width="2.5"></path>
+                <circle cx="116" cy="93" r="9" fill="#8c161c"></circle>
+                <text x="160" y="156" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="14" font-weight="bold" letter-spacing="1.2">RANDOM WALK INTERN</text>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <h2 data-editable="" data-key="s7-rw-title" class="font-display font-bold text-xl text-[#161414] uppercase leading-snug" contenteditable="true">
+              RANDOM WALK — PRODUCTION INTERN
+            </h2>
+            <p data-editable="" data-key="s7-rw-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+              Interned at <strong>Random Walk</strong> across the whole production line—operating camera on set, cutting the edit in post, appearing as on-camera talent, and interviewing guests including <strong>Denny Chandra</strong>.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[#161414]/15 font-mono text-[11px] font-bold text-[#8c161c]">
+            CAM OPERATOR • VIDEO EDITOR • TALENT • INTERVIEWER
+          </div>
+        </article>
+
+        <!-- 04 // Vocal Performance — School Events & Banjarmasin Vocal Competition (2023—2025) -->
+        <article class="stagger-item cream-card-purple tilt-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#5c2d91] text-[#f4c430] font-mono text-[11px] font-bold uppercase">
+                04 // 2023—2025 • VOCAL PERFORMANCE
+              </span>
+            </div>
+            <div class="photo-slot relative aspect-[16/9] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s7-vocal">
+              <img class="slot-img w-full h-full object-cover" alt="School Events &amp; Banjarmasin Vocal Competition" src="assets/photos/s7-vocal.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 180" fill="none">
+                <rect width="320" height="180" fill="#1f1b1c"></rect>
+                <polygon points="160,0 50,180 270,180" fill="#f4c430" opacity="0.20"></polygon>
+                <rect x="148" y="34" width="24" height="42" rx="12" fill="#f4c430" stroke="#161414" stroke-width="2.5"></rect>
+                <path d="M138 62 C138 88 182 88 182 62" stroke="#f6f1e6" stroke-width="3" fill="none"></path>
+                <line x1="160" y1="82" x2="160" y2="118" stroke="#f6f1e6" stroke-width="3.5"></line>
+                <text x="160" y="152" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="14" font-weight="bold" letter-spacing="1.2">BANJARMASIN VOCAL COMP</text>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <h2 data-editable="" data-key="s7-p4-title" class="font-display font-bold text-xl text-[#161414] uppercase leading-snug" contenteditable="true">
+              SCHOOL EVENTS &amp; BANJARMASIN VOCAL COMPETITION
+            </h2>
+            <p data-editable="" data-key="s7-p4-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+              Performed live vocals across <strong>school events</strong> and competed in a <strong>vocal competition in Banjarmasin</strong>—building stage confidence, vocal control, and live crowd presence.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[#161414]/15 font-mono text-[11px] font-bold text-[#5c2d91]">
+            LIVE VOCALS &amp; COMPETITION STAGE
+          </div>
+        </article>
+
+        <!-- 05 // Gamelab — Design & Content Intern (High School) -->
+        <article class="stagger-item cream-card-purple tilt-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#5c2d91] text-[#f4c430] font-mono text-[11px] font-bold uppercase">
+                05 // HIGH SCHOOL • DESIGN INTERNSHIP
+              </span>
+            </div>
+            <div class="photo-slot relative aspect-[16/9] rounded-xl bg-[#1f1b1c] border-2 border-[#161414] overflow-hidden flex items-center justify-center" data-slot="s7-gamelab">
+              <img class="slot-img w-full h-full object-cover" alt="Gamelab internship — poster, feed, story and mascot design" src="assets/photos/s7-gamelab.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+              <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 180" fill="none">
+                <rect width="320" height="180" fill="#1f1b1c"></rect>
+                <polygon points="160,0 40,180 280,180" fill="#5c2d91" opacity="0.30"></polygon>
+                <rect x="92" y="52" width="136" height="82" rx="10" fill="#f6f1e6" stroke="#161414" stroke-width="2.5"></rect>
+                <circle cx="132" cy="86" r="16" fill="#f4c430" stroke="#161414" stroke-width="2.5"></circle>
+                <path d="M119 84 Q132 100 145 84" stroke="#8c161c" fill="none" stroke-width="2.5"></path>
+                <path d="M158 118 L198 60 L198 118 Z" fill="#8c161c" opacity="0.85"></path>
+                <text x="160" y="158" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="14" font-weight="bold" letter-spacing="1.2">GAMELAB INTERN</text>
+              </svg>
+              <label class="photo-upload-badge cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-[10px] font-bold">
+                + Photo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+              </label>
+            </div>
+            <h2 data-editable="" data-key="s7-gl-title" class="font-display font-bold text-xl text-[#161414] uppercase leading-snug" contenteditable="true">
+              GAMELAB — DESIGN &amp; CONTENT INTERN
+            </h2>
+            <p data-editable="" data-key="s7-gl-desc" class="text-xs sm:text-sm text-gray-800 leading-relaxed" contenteditable="true">
+              Interned at <strong>Gamelab</strong> during high school on the design side—producing campaign posters, Instagram feed and story layouts, and mascot character design for product briefs.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[#161414]/15 font-mono text-[11px] font-bold text-[#5c2d91]">
+            POSTER • SOCIAL CONTENT • MASCOT DESIGN
+          </div>
+        </article>
+
+        <!-- 06 // Open Editable Slot — + Add More High School Experience -->
+        <article class="stagger-item cream-card tilt-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#5c2d91] text-[#f4c430] font-mono text-[11px] font-bold uppercase">
+                06 // OPEN EDITABLE SLOT
+              </span>
+              <button onclick="addHighSchoolRole()" class="px-2.5 py-0.5 rounded bg-[#161414] text-[#f4c430] font-mono text-[10px] font-bold hover:bg-[#8c161c]">
+                + Add
+              </button>
+            </div>
+            <h2 data-editable="" data-key="s7-p6-title" class="font-display font-bold text-xl text-[#161414] uppercase leading-snug" contenteditable="true">
+              + ADD MORE HIGH SCHOOL EXPERIENCE
+            </h2>
+            <div id="highSchoolRolesList" class="space-y-1.5 text-xs text-gray-800"></div>
+          </div>
+          <div class="pt-2 border-t border-[#161414]/15 font-mono text-[11px] font-bold text-[#5c2d91]">
+            EDITABLE SLOT FOR EXTRA SCHOOL ROLES
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 08 — CURTAIN CALL — THANK YOU / BORN TO THE STAGE               -->
+    <!-- ===================================================================== -->
+    <section id="slide-8" class="slide-section">
+      <div class="stagger-item flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-[#f4c430]/35 pb-2.5">
+        <div>
+          <span class="px-3 py-1 rounded-md bg-[#8c161c] text-[#f4c430] font-mono text-xs font-bold tracking-widest uppercase">08 // CURTAIN CALL</span>
+          <span class="ml-2 font-mono text-xs text-gray-300">THANK YOU FOR WATCHING</span>
+        </div>
+        <span class="font-mono text-xs font-bold text-[#f4c430]">08 / 08</span>
+      </div>
+
+      <!-- Thank-you stage: backstage photo used as a dark backdrop for the closing lines -->
+      <div class="stagger-item relative rounded-2xl border-2 border-[#161414] overflow-hidden min-h-[62vh] flex items-center justify-center">
+        <div class="photo-slot absolute inset-0 bg-[#1f1b1c] flex items-center justify-center" data-slot="s8-backstage">
+          <img class="slot-img w-full h-full object-cover" alt="Backstage at the theatre — curtain call" src="assets/photos/s8-backstage.jpg" onerror="this.classList.add('hidden'); const s=this.parentElement.querySelector('.slot-svg'); if(s) s.classList.remove('hidden');">
+          <svg class="slot-svg w-full h-full hidden" viewBox="0 0 320 360" fill="none">
+            <rect width="320" height="360" fill="#1f1b1c"></rect>
+            <polygon points="160,0 20,360 300,360" fill="#5c2d91" opacity="0.28"></polygon>
+            <rect x="75" y="135" width="145" height="175" rx="6" transform="rotate(-6 75 135)" fill="#f6f1e6" stroke="#161414" stroke-width="3"></rect>
+            <line x1="95" y1="165" x2="185" y2="155" stroke="#8c161c" stroke-width="4"></line>
+            <line x1="98" y1="185" x2="195" y2="175" stroke="#161414" stroke-width="2.5"></line>
+            <line x1="100" y1="205" x2="190" y2="195" stroke="#161414" stroke-width="2.5"></line>
+            <line x1="102" y1="225" x2="175" y2="217" stroke="#5c2d91" stroke-width="3"></line>
+            <rect x="180" y="75" width="54" height="96" rx="10" transform="rotate(10 180 75)" fill="#141212" stroke="#f4c430" stroke-width="3"></rect>
+            <line x1="215" y1="30" x2="205" y2="78" stroke="#f4c430" stroke-width="5" stroke-linecap="round"></line>
+            <circle cx="202" cy="115" r="10" fill="#d9262e"></circle>
+            <text x="160" y="338" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="18" font-weight="bold" letter-spacing="2">BACKSTAGE SHOW CALLER</text>
+          </svg>
+          <label class="photo-upload-badge cursor-pointer absolute bottom-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-[#141212]/90 text-[#f4c430] border border-[#f4c430] font-mono text-xs font-bold">
+            + Change Photo
+            <input type="file" accept="image/*" class="hidden" onchange="uploadSlotPhoto(this)">
+          </label>
+        </div>
+
+        <!-- Dark wash so the type stays readable over any photo -->
+        <div class="absolute inset-0 bg-[#141212]/55 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141212] via-[#141212]/40 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 text-center px-6 sm:px-12 py-16 sm:py-20 space-y-5">
+          <span class="inline-block px-4 py-1.5 rounded-full border border-[#f4c430]/60 bg-[#161414]/60 font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.3em] text-[#f4c430] uppercase">
+            RAYAN DRENALIN
+          </span>
+          <h2 data-editable="" data-key="s8-thanks" class="font-display font-bold text-6xl sm:text-8xl lg:text-9xl uppercase leading-none tracking-wide text-[#f6f1e6] drop-shadow-[6px_6px_0_#8c161c]" contenteditable="true">
+            THANK YOU
+          </h2>
+          <div class="h-1.5 w-24 sm:w-32 mx-auto rounded-full bg-[#f4c430] shadow-[0_0_18px_rgba(244,196,48,0.55)]"></div>
+          <p data-editable="" data-key="s8-tagline" class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl uppercase tracking-[0.14em] text-[#f4c430] drop-shadow-[3px_3px_0_#161414]" contenteditable="true">
+            BORN TO THE STAGE
+          </p>
+          <p data-editable="" data-key="s8-signoff" class="font-mono text-[10px] sm:text-xs tracking-[0.28em] text-gray-300 uppercase pt-2" contenteditable="true">
+            CURTAIN CALL • STAGE UI 2025
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Progress Dots & Prev/Next Controls -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 bg-[#141212]/95 backdrop-blur-md border-t border-[#f4c430]/35 px-7 sm:px-14 py-2">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <button onclick="prevSlide()" class="px-3.5 py-1 rounded-lg bg-[#1f1b1c] hover:bg-[#8c161c] border border-white/15 font-mono text-xs font-bold text-[#f6f1e6] transition-colors">
+        ← Prev
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="goToSlide(1)" data-dot="1" aria-label="Slide 1" class="dot-btn h-2.5 rounded-full transition-all bg-white/30 w-2.5"></button>
+        <button onclick="goToSlide(2)" data-dot="2" aria-label="Slide 2" class="dot-btn h-2.5 rounded-full transition-all bg-white/30 w-2.5"></button>
+        <button onclick="goToSlide(3)" data-dot="3" aria-label="Slide 3" class="dot-btn h-2.5 rounded-full transition-all bg-white/30 w-2.5"></button>
+        <button onclick="goToSlide(4)" data-dot="4" aria-label="Slide 4" class="dot-btn h-2.5 rounded-full transition-all bg-white/30 w-2.5"></button>
+        <button onclick="goToSlide(5)" data-dot="5" aria-label="Slide 5" class="dot-btn h-2.5 rounded-full transition-all bg-white/30 w-2.5"></button>
+        <button onclick="goToSlide(6)" data-dot="6" aria-label="Slide 6" class="dot-btn h-2.5 rounded-full transition-all bg-white/30 w-2.5"></button>
+        <button onclick="goToSlide(7)" data-dot="7" aria-label="Slide 7" class="dot-btn h-2.5 rounded-full transition-all bg-[#f4c430] w-6"></button>
+        <button onclick="goToSlide(8)" data-dot="8" aria-label="Slide 8" class="dot-btn h-2.5 w-2.5 rounded-full bg-white/30 transition-all"></button>
+      </div>
+
+      <button onclick="nextSlide()" class="px-3.5 py-1 rounded-lg bg-[#8c161c] hover:bg-[#d9262e] font-mono text-xs font-bold text-[#f4c430] transition-colors">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // PERSISTENCE (INDEXEDDB FOR VIDEO/PHOTOS + LOCALSTORAGE FOR TEXT/ROLES)
+    // =========================================================================
+    const DB_NAME = 'RayanStageUIPortfolioDB';
+    const STORE_NAME = 'media';
+    const TEXT_KEY = 'rayan_stageui_texts_v3';
+    const ROLES_KEY = 'rayan_stageui_roles_v3';
+    const HS_ROLES_KEY = 'rayan_stageui_hs_roles_v3';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveMediaBlob(key, blob) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(blob, key);
+      } catch (e) {}
+    }
+
+    async function getMediaBlob(key) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function clearAllMedia() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+      } catch (e) {}
+    }
+
+    function loadSavedTexts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(TEXT_KEY) || '{}');
+        document.querySelectorAll('[data-editable][data-key]').forEach(el => {
+          if (saved[el.dataset.key] !== undefined) el.innerHTML = saved[el.dataset.key];
+        });
+      } catch (e) {}
+    }
+
+    function saveAllTexts() {
+      try {
+        const out = {};
+        document.querySelectorAll('[data-editable][data-key]').forEach(el => {
+          out[el.dataset.key] = el.innerHTML;
+        });
+        localStorage.setItem(TEXT_KEY, JSON.stringify(out));
+      } catch (e) {}
+    }
+
+    async function restoreSlotPhotos() {
+      const slots = document.querySelectorAll('.photo-slot[data-slot]');
+      for (const slot of slots) {
+        const blob = await getMediaBlob(`photo_${slot.dataset.slot}`);
+        if (blob) applyBlobToSlot(slot, blob);
+      }
+    }
+
+    function applyBlobToSlot(slot, blob) {
+      const img = slot.querySelector('.slot-img');
+      const svg = slot.querySelector('.slot-svg');
+      if (!img) return;
+      img.src = URL.createObjectURL(blob);
+      img.classList.remove('hidden');
+      if (svg) svg.classList.add('hidden');
+    }
+
+    async function uploadSlotPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const slot = input.closest('.photo-slot');
+      applyBlobToSlot(slot, file);
+      await saveMediaBlob(`photo_${slot.dataset.slot}`, file);
+      showToast('Photo uploaded & saved!');
+    }
+
+    // =========================================================================
+    // SLIDE NAVIGATION + FULL-SCREEN VELVET CURTAIN SWEEP + WHEEL/SWIPE/KEYS
+    // =========================================================================
+    const TOTAL_SLIDES = 8;
+    const initialActiveSlide = document.querySelector('.slide-section.active');
+    let currentSlide = initialActiveSlide ? Number(initialActiveSlide.id.replace('slide-', '')) : 1;
+    let isTransitioning = false;
+    let isEditMode = false;
+    let wheelCooldown = false;
+
+    const curtainSweep = document.getElementById('curtain-sweep');
+    const slideCounter = document.getElementById('slide-counter');
+
+    function updateNavigationUI() {
+      slideCounter.textContent = `${String(currentSlide).padStart(2, '0')} / 08`;
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = Number(btn.dataset.nav) === currentSlide;
+        btn.classList.toggle('bg-[#8c161c]', active);
+        btn.classList.toggle('text-[#f4c430]', active);
+        btn.classList.toggle('border', active);
+        btn.classList.toggle('border-[#f4c430]/60', active);
+        btn.classList.toggle('text-gray-300', !active);
+      });
+      document.querySelectorAll('.dot-btn').forEach(dot => {
+        const active = Number(dot.dataset.dot) === currentSlide;
+        dot.classList.toggle('bg-[#f4c430]', active);
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-white/30', !active);
+        dot.classList.toggle('w-2.5', !active);
+      });
+    }
+
+    function goToSlide(target) {
+      if (isTransitioning || target === currentSlide || target < 1 || target > TOTAL_SLIDES) return;
+      isTransitioning = true;
+      curtainSweep.classList.add('closed');
+
+      setTimeout(() => {
+        if (currentSlide === 1 && !introVideo.paused) {
+          introVideo.pause();
+        }
+        document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+        currentSlide = target;
+        document.getElementById(`slide-${currentSlide}`).classList.add('active');
+        updateNavigationUI();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        setTimeout(() => {
+          curtainSweep.classList.remove('closed');
+          setTimeout(() => { isTransitioning = false; }, 440);
+        }, 100);
+      }, 440);
+    }
+
+    function nextSlide() { goToSlide(currentSlide < TOTAL_SLIDES ? currentSlide + 1 : 1); }
+    function prevSlide() { goToSlide(currentSlide > 1 ? currentSlide - 1 : TOTAL_SLIDES); }
+
+    // Keyboard Left/Right Arrows
+    document.addEventListener('keydown', (e) => {
+      if (isEditMode && document.activeElement && document.activeElement.hasAttribute('data-editable')) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Mouse Wheel Slide Switching (when at top/bottom or horizontal scroll)
+    window.addEventListener('wheel', (e) => {
+      if (isEditMode || isTransitioning || wheelCooldown) return;
+      const atTop = window.scrollY <= 2;
+      const atBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 4;
+      if (Math.abs(e.deltaY) > 42 && ((e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop))) {
+        wheelCooldown = true;
+        e.deltaY > 0 ? nextSlide() : prevSlide();
+        setTimeout(() => { wheelCooldown = false; }, 1100);
+      }
+    }, { passive: true });
+
+    // Touch Swipe Navigation
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (isEditMode) return;
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 65) diff < 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+
+    // =========================================================================
+    // CURSOR SPOTLIGHT, 3D CARD TILT & GOLD DUST PARTICLES
+    // =========================================================================
+    document.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+    });
+
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (isEditMode) return;
+        const rect = card.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width;
+        const relY = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--sheen-x', `${relX * 100}%`);
+        card.style.setProperty('--sheen-y', `${relY * 100}%`);
+        const rotY = (relX - 0.5) * 6;
+        const rotX = -(relY - 0.5) * 6;
+        card.style.transform = `perspective(950px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+
+    const dustCanvas = document.getElementById('dust-canvas');
+    const dustCtx = dustCanvas.getContext('2d');
+    const dustParticles = Array.from({ length: 34 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 0.7,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -Math.random() * 0.35 - 0.1,
+      alpha: Math.random() * 0.45 + 0.15
+    }));
+    function resizeDust() { dustCanvas.width = window.innerWidth; dustCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeDust);
+    resizeDust();
+
+    function animateDust() {
+      dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+      for (const p of dustParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = dustCanvas.height + 10; p.x = Math.random() * dustCanvas.width; }
+        dustCtx.beginPath();
+        dustCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        dustCtx.fillStyle = `rgba(244, 196, 48, ${p.alpha})`;
+        dustCtx.fill();
+      }
+      requestAnimationFrame(animateDust);
+    }
+    animateDust();
+
+    // =========================================================================
+    // SLIDE 01 — INTRO VIDEO PLAYER (SCRIPT P1.mp4) & DEVICE FILE PICKER
+    // =========================================================================
+    const introVideo = document.getElementById('introVideo');
+    const videoTitleOverlay = document.getElementById('videoTitleOverlay');
+    const videoDropZone = document.getElementById('videoDropZone');
+    const videoFileInput = document.getElementById('videoFileInput');
+    const syncedCaptionText = document.getElementById('syncedCaptionText');
+
+    const scriptCaptions = [
+      { time: 0, text: '“Hai, gue Rayan dan gue dari kecil itu performatif parah—suka akting, suka nyanyi, suka bikin lagu.”' },
+      { time: 16, text: '“Pokoknya gue tampil banget—dari teater kampus, festival, sampai jadi vokalis band di panggung.”' },
+      { time: 32, text: '“Jadi kalau ngomongin studio, gue pasti lari ke STAGE!”' }
+    ];
+
+    introVideo.addEventListener('timeupdate', () => {
+      const t = introVideo.currentTime || 0;
+      let active = scriptCaptions[0];
+      for (const c of scriptCaptions) if (t >= c.time) active = c;
+      syncedCaptionText.textContent = active.text;
+    });
+
+    function playIntroVideo() {
+      videoTitleOverlay.classList.add('hidden');
+      introVideo.classList.remove('hidden');
+      introVideo.play().catch(() => {
+        showPosterOverlay();
+        showToast('Select SCRIPT P1.mp4 via "LOAD VIDEO FILE FROM DEVICE" to play!');
+      });
+    }
+
+    function showPosterOverlay() {
+      introVideo.pause();
+      introVideo.classList.add('hidden');
+      videoTitleOverlay.classList.remove('hidden');
+    }
+
+    async function loadVideoFromFile(file) {
+      if (!file) return;
+      introVideo.src = URL.createObjectURL(file);
+      introVideo.load();
+      await saveMediaBlob('script_p1_video', file);
+      videoTitleOverlay.classList.add('hidden');
+      introVideo.classList.remove('hidden');
+      introVideo.play().catch(() => {});
+      showToast(`Loaded "${file.name}" & saved in browser storage!`);
+    }
+
+    videoFileInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadVideoFromFile(e.target.files[0]);
+    });
+
+    videoDropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      videoDropZone.classList.add('ring-4', 'ring-[#f4c430]');
+    });
+    videoDropZone.addEventListener('dragleave', () => {
+      videoDropZone.classList.remove('ring-4', 'ring-[#f4c430]');
+    });
+    videoDropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      videoDropZone.classList.remove('ring-4', 'ring-[#f4c430]');
+      if (e.dataTransfer.files[0]) loadVideoFromFile(e.dataTransfer.files[0]);
+    });
+
+    async function restoreSavedVideo() {
+      const blob = await getMediaBlob('script_p1_video');
+      if (blob) {
+        introVideo.src = URL.createObjectURL(blob);
+        introVideo.load();
+      }
+    }
+
+    // =========================================================================
+    // SLIDE 04 — "+ ADD ROLE" INTERACTIVE LIST
+    // =========================================================================
+    const campusRolesList = document.getElementById('campusRolesList');
+    let campusRoles = [];
+
+    function loadCampusRoles() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(ROLES_KEY) || 'null');
+        campusRoles = Array.isArray(stored) && stored.length > 0 ? stored : [
+          { title: 'Open Editable Role Slot (2025—2026)', detail: 'Click "+ Add Role" or toggle "Edit Text / Photos" to add more campus committee/organization roles.' }
+        ];
+      } catch (e) {
+        campusRoles = [];
+      }
+      renderCampusRoles();
+    }
+
+    function saveCampusRoles() {
+      try { localStorage.setItem(ROLES_KEY, JSON.stringify(campusRoles)); } catch (e) {}
+    }
+
+    function renderCampusRoles() {
+      if (!campusRolesList) return;
+      campusRolesList.innerHTML = '';
+      campusRoles.forEach((role, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-2.5 rounded-xl bg-white/85 border border-[#161414]/20 flex items-start justify-between gap-2';
+        item.innerHTML = `
+          <div class="flex-1">
+            <p data-editable contenteditable="${isEditMode}" class="font-bold text-[#161414]">${role.title}</p>
+            <p data-editable contenteditable="${isEditMode}" class="text-xs text-gray-700 mt-0.5">${role.detail}</p>
+          </div>
+          ${campusRoles.length > 1 ? `<button onclick="removeCampusRole(${idx})" class="text-[11px] font-mono font-bold text-[#8c161c] hover:underline">Remove</button>` : ''}
+        `;
+        const ps = item.querySelectorAll('p');
+        ps[0].addEventListener('input', () => { campusRoles[idx].title = ps[0].innerText; saveCampusRoles(); });
+        ps[1].addEventListener('input', () => { campusRoles[idx].detail = ps[1].innerText; saveCampusRoles(); });
+        campusRolesList.appendChild(item);
+      });
+    }
+
+    function addCampusRole() {
+      campusRoles.push({
+        title: 'New Campus Committee / Organization Role (2026)',
+        detail: 'Click to edit role title, division, and key responsibilities.'
+      });
+      saveCampusRoles();
+      renderCampusRoles();
+      showToast('Added new editable role slot!');
+    }
+
+    function removeCampusRole(idx) {
+      campusRoles.splice(idx, 1);
+      saveCampusRoles();
+      renderCampusRoles();
+    }
+
+    // =========================================================================
+    // SLIDE 07 — "+ ADD HIGH SCHOOL ROLE" INTERACTIVE LIST
+    // =========================================================================
+    const highSchoolRolesList = document.getElementById('highSchoolRolesList');
+    let highSchoolRoles = [];
+
+    function loadHighSchoolRoles() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(HS_ROLES_KEY) || 'null');
+        highSchoolRoles = Array.isArray(stored) && stored.length > 0 ? stored : [
+          { title: 'Extra School Role / Competition Slot (2023—2025)', detail: 'Click "+ Add High School Role" or toggle "Edit Text / Photos" to add school theatre, arts, or competition credits.' }
+        ];
+      } catch (e) {
+        highSchoolRoles = [];
+      }
+      renderHighSchoolRoles();
+    }
+
+    function saveHighSchoolRoles() {
+      try { localStorage.setItem(HS_ROLES_KEY, JSON.stringify(highSchoolRoles)); } catch (e) {}
+    }
+
+    function renderHighSchoolRoles() {
+      if (!highSchoolRolesList) return;
+      highSchoolRolesList.innerHTML = '';
+      highSchoolRoles.forEach((role, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-2 rounded-xl bg-white/85 border border-[#161414]/20 flex items-start justify-between gap-2';
+        item.innerHTML = `
+          <div class="flex-1">
+            <p data-editable contenteditable="${isEditMode}" class="font-bold text-[#161414]">${role.title}</p>
+            <p data-editable contenteditable="${isEditMode}" class="text-[11px] text-gray-700 mt-0.5">${role.detail}</p>
+          </div>
+          ${highSchoolRoles.length > 1 ? `<button onclick="removeHighSchoolRole(${idx})" class="text-[10px] font-mono font-bold text-[#8c161c] hover:underline">Remove</button>` : ''}
+        `;
+        const ps = item.querySelectorAll('p');
+        ps[0].addEventListener('input', () => { highSchoolRoles[idx].title = ps[0].innerText; saveHighSchoolRoles(); });
+        ps[1].addEventListener('input', () => { highSchoolRoles[idx].detail = ps[1].innerText; saveHighSchoolRoles(); });
+        highSchoolRolesList.appendChild(item);
+      });
+    }
+
+    function addHighSchoolRole() {
+      highSchoolRoles.push({
+        title: 'New High School Theatre / Film / Event Role',
+        detail: 'Click to edit your role, school event, and contribution.'
+      });
+      saveHighSchoolRoles();
+      renderHighSchoolRoles();
+      showToast('Added new High School experience slot!');
+    }
+
+    function removeHighSchoolRole(idx) {
+      highSchoolRoles.splice(idx, 1);
+      saveHighSchoolRoles();
+      renderHighSchoolRoles();
+    }
+
+    // =========================================================================
+    // TOP TOOLBAR — "EDIT TEXT / PHOTOS" TOGGLE, RESET & CONTACT COPY
+    // =========================================================================
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode', isEditMode);
+      const label = document.getElementById('edit-mode-label');
+      const dot = document.getElementById('edit-dot');
+      const btn = document.getElementById('edit-mode-btn');
+
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.contentEditable = isEditMode ? 'true' : 'false';
+      });
+
+      if (isEditMode) {
+        label.textContent = 'Editing: ON (Save)';
+        dot.classList.replace('bg-gray-300', 'bg-[#f4c430]');
+        btn.classList.replace('bg-[#5c2d91]', 'bg-[#8c161c]');
+        showToast('Edit Mode ON — Click any text to edit or "+ Photo" to replace images.');
+      } else {
+        label.textContent = 'Edit Text / Photos';
+        dot.classList.replace('bg-[#f4c430]', 'bg-gray-300');
+        btn.classList.replace('bg-[#8c161c]', 'bg-[#5c2d91]');
+        saveAllTexts();
+        showToast('All edits saved!');
+      }
+    }
+
+    document.addEventListener('input', (e) => {
+      if (isEditMode && e.target.hasAttribute('data-editable')) saveAllTexts();
+    });
+
+    async function resetAllEdits() {
+      localStorage.removeItem(TEXT_KEY);
+      localStorage.removeItem(ROLES_KEY);
+      localStorage.removeItem(HS_ROLES_KEY);
+      await clearAllMedia();
+      showToast('Resetting all edits...');
+      setTimeout(() => window.location.reload(), 550);
+    }
+
+    function copyContactPass() {
+      // The closing slide is now a plain thank-you card; bail out quietly if the
+      // contact-pass fields are not present in the markup.
+      const nameEl = document.querySelector('[data-key="s8-pass-name"]');
+      const divEl = document.querySelector('[data-key="s8-pass-div"]');
+      const waEl = document.querySelector('[data-key="s8-pass-wa"]');
+      const igEl = document.querySelector('[data-key="s8-pass-ig"]');
+      if (!nameEl || !divEl || !waEl || !igEl) return;
+      const name = nameEl.innerText;
+      const div = divEl.innerText;
+      const wa = waEl.innerText;
+      const ig = igEl.innerText;
+
+      const ta = document.createElement('textarea');
+      ta.value = `${name} | ${div} | ${wa} | ${ig}`;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('STAGE UI Contact Pass copied!');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadSavedTexts();
+      loadCampusRoles();
+      loadHighSchoolRoles();
+      updateNavigationUI();
+      await restoreSlotPhotos();
+      await restoreSavedVideo();
+    });
+  </script>
+
+</body></html>

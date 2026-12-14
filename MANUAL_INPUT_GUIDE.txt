@@ -1,0 +1,62 @@
+RAYAN DRENALIN — STAGE UI PORTFOLIO (MANUAL INPUT PACKAGE)
+=========================================================
+
+This folder gives you a clean, ready-to-edit version of `index.html` with
+dedicated folders and filenames for manually inserting your photos, video,
+and text.
+
+FOLDER STRUCTURE
+----------------
+- index.html                 -> Main interactive theatrical portfolio (8 slides)
+- assets/photos/             -> Put your manual photo files here (exact names below)
+- assets/video/              -> Put `SCRIPT P1.mp4` here for Slide 01
+- MANUAL_INPUT_GUIDE.txt     -> This guide
+
+MANUAL PHOTO SLOTS (Place matching files in `assets/photos/`)
+------------------------------------------------------------
+Slide 03 (College Creative Leadership):
+  - s3-theatre-staff.jpg     (With Theatre Staff)
+  - s3-theatre-result.jpg    (The Stage Result)
+  - s3-decor-staff.jpg       (With Decor Staff)
+  - s3-decor-result.jpg      (The Decor Result)
+
+Slide 04 (College Organization & Committee):
+  - s4-medpar.jpg            (With Medpar Team — SEJALAN)
+
+Slide 05 (College Acting Range):
+  - s5-aris.jpg              (Aris • Prorientation '26)
+  - s5-ujang.jpg             (Ujang • UIArtX '26)
+  - s5-juang.jpg             (Juang • Medex '25)
+
+Slide 06 (College Campaign, Stage & Music Roles):
+  - s6-navi.jpg              (Navi — UI For School Campaign Videos)
+  - s6-mc.jpg                (Character MC — Aku Kau Dan Musik 2026)
+  - s6-jorts.jpg             (Rayan "The Jorts" — Vocalist)
+  - s6-nick.jpg              (Nick — Full Uncropped Portrait)
+
+Slide 07 (High School, Film & Internships):
+  - s7-sanggar.jpg           (Sanggar Ananda — Acting Training)
+  - s7-dkv.jpg               (DKV Promo Short Film — SMKN 1 Simpang Empat)
+  - s7-randomwalk.jpg        (Random Walk Intern — Cam Op, Editor, Talent, Interviewer)
+  - s7-vocal.jpg             (School Events & Banjarmasin Vocal Competition)
+  - s7-gamelab.jpg           (Gamelab Intern — Design & Content)
+
+Slide 08 (Curtain Call — Thank You / Born To The Stage):
+  - s8-backstage.jpg         (Backstage photo, used as the darkened backdrop)
+
+Note: If a photo file isn't placed yet, the portfolio automatically shows
+its built-in stage vector placeholder cleanly without broken image icons.
+
+MANUAL VIDEO SLOT
+-----------------
+- Place `SCRIPT P1.mp4` inside `assets/video/SCRIPT P1.mp4` (or use the
+  "LOAD VIDEO FILE FROM DEVICE" / "Swap Video File" button directly in the browser).
+
+TWO WAYS TO EDIT TEXT & PHOTOS
+-------------------------------
+1. Directly in files: Drop your images into `assets/photos/`, put `SCRIPT P1.mp4`
+   into `assets/video/`, and edit text in `index.html` (or use `Reset` in the
+   top bar if you want to clear browser overrides).
+2. Live in browser: Open `index.html` in your browser, keep "Editing: ON" active
+   in the top bar, click any text to edit it, or click `+ Photo` on any card
+   to upload an image (saved in localStorage / IndexedDB).
